@@ -256,7 +256,7 @@ npm run test:all       # build ثم test:e2e
 4. سير العمل `.github/workflows/deploy-pages.yml` يعمل تلقائياً عند كل دفع إلى `main` (أو يدوياً من **Actions ← Deploy to GitHub Pages ← Run workflow**): يثبّت الحزم بـ `npm ci`، يبني بـ `npm run build` مع تمرير المتغيرات، ثم ينشر `dist/` عبر `actions/deploy-pages`.
 5. بعد نجاح العملية يكون الرابط عادةً: `https://<USERNAME>.github.io/<REPO>/` (أو نطاقاً مخصصاً من إعدادات Pages). الموقع يعمل من المسار الفرعي مباشرةً بفضل `base: './'` و`HashRouter`.
 
-> **حالة النشر:** الموقع منشور ويعمل على <https://issamhooh.github.io/THE-LUXORA-WEBSITE/> (المستودع: `issamhooh/THE-LUXORA-WEBSITE`، المصدر: GitHub Actions). آخر عملية نشر ناجحة: [Actions run #50861903870](https://github.com/issamhooh/THE-LUXORA-WEBSITE/actions/runs/50861903870). لم تُضبط بعد أي متغيرات واتساب/Webhook في المستودع؛ لذلك الطلبات حالياً محلية للمتصفح فقط. بعد ضبطها من **Settings ← Secrets and variables ← Actions** أعد تشغيل سير العمل من **Actions ← Deploy to GitHub Pages ← Run workflow** (أو ادفع تعديلاً جديداً إلى `main`).
+> **حالة النشر:** الموقع منشور ويعمل على <https://issamhooh.github.io/THE-LUXORA-WEBSITE/> (المستودع: `issamhooh/THE-LUXORA-WEBSITE`، المصدر: GitHub Actions). مثال على عملية نشر ناجحة: [Actions run #50861903870](https://github.com/issamhooh/THE-LUXORA-WEBSITE/actions/runs/50861903870). تفاصيل التحقق من النسخة المنشورة في [docs/LIVE-VERIFICATION.md](docs/LIVE-VERIFICATION.md). لم تُضبط بعد أي متغيرات واتساب/Webhook في المستودع؛ لذلك الطلبات حالياً محلية للمتصفح فقط. بعد ضبطها من **Settings ← Secrets and variables ← Actions** أعد تشغيل سير العمل من **Actions ← Deploy to GitHub Pages ← Run workflow** (أو ادفع تعديلاً جديداً إلى `main`).
 
 ---
 
