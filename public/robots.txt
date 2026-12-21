@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# THE LUXORA — static storefront (single-page app using hash routes).
