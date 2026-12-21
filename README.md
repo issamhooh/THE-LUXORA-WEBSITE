@@ -1,6 +1,8 @@
 # THE LUXORA — الموقع الإلكتروني / Site vitrine
 
-متجر إلكتروني فاخر بواجهة عربية (RTL افتراضياً) وفرنسية (LTR)، بهوية **THE LUXORA** السوداء والذهبية، مبني بـ **React 19 + TypeScript + Vite 7 + Tailwind CSS 3**، وجاهز للنشر على **GitHub Pages**. يعرض 18 قطعة في 5 مجموعات، مع سلة ومفضلة وبحث، وشراء مع توصيل إلى **58 ولاية**، ودفع عند الاستلام (COD) أو تحويل بريدي/بنكي (CCP)، وتتبع الطلب برقمه ورقم الهاتف.
+متجر إلكتروني فاخر بواجهة عربية (RTL افتراضياً) وفرنسية (LTR)، بهوية **THE LUXORA** السوداء والذهبية، مبني بـ **React 19 + TypeScript + Vite 7 + Tailwind CSS 3**، ومنشور على **GitHub Pages**. يعرض 18 قطعة في 5 مجموعات، مع سلة ومفضلة وبحث، وشراء مع توصيل إلى **58 ولاية**، ودفع عند الاستلام (COD) أو تحويل بريدي/بنكي (CCP)، وتتبع الطلب برقمه ورقم الهاتف.
+
+> **الموقع المباشر:** <https://issamhooh.github.io/THE-LUXORA-WEBSITE/> — **المستودع:** <https://github.com/issamhooh/THE-LUXORA-WEBSITE> (نشر تلقائي عبر GitHub Actions عند كل دفع إلى `main`).
 
 > **ملاحظة أساسية:** الموقع **ثابت (Static)** بالكامل؛ لا يوجد خادم خلفي. الطلبات تُحفظ في متصفح الزبونة (`localStorage`)، ويمكن — عند إعداد متغيرات البيئة — إرسال نسخة منها إلى واتساب المتجر و/أو إلى Webhook (مثل Google Apps Script). التفاصيل في قسم [كيف يصل الطلب إلى المتجر](#كيف-يصل-الطلب-إلى-المتجر).
 
@@ -254,7 +256,7 @@ npm run test:all       # build ثم test:e2e
 4. سير العمل `.github/workflows/deploy-pages.yml` يعمل تلقائياً عند كل دفع إلى `main` (أو يدوياً من **Actions ← Deploy to GitHub Pages ← Run workflow**): يثبّت الحزم بـ `npm ci`، يبني بـ `npm run build` مع تمرير المتغيرات، ثم ينشر `dist/` عبر `actions/deploy-pages`.
 5. بعد نجاح العملية يكون الرابط عادةً: `https://<USERNAME>.github.io/<REPO>/` (أو نطاقاً مخصصاً من إعدادات Pages). الموقع يعمل من المسار الفرعي مباشرةً بفضل `base: './'` و`HashRouter`.
 
-> حالة النشر في مساحة العمل هذه: لم يُنشر الموقع بعد لعدم توفر بيانات اعتماد GitHub؛ سير العمل والأصول جاهزان، ويكفي تنفيذ الخطوات أعلاه.
+> **حالة النشر:** الموقع منشور ويعمل على <https://issamhooh.github.io/THE-LUXORA-WEBSITE/> (المستودع: `issamhooh/THE-LUXORA-WEBSITE`، المصدر: GitHub Actions). آخر عملية نشر ناجحة: [Actions run #50861903870](https://github.com/issamhooh/THE-LUXORA-WEBSITE/actions/runs/50861903870). لم تُضبط بعد أي متغيرات واتساب/Webhook في المستودع؛ لذلك الطلبات حالياً محلية للمتصفح فقط. بعد ضبطها من **Settings ← Secrets and variables ← Actions** أعد تشغيل سير العمل من **Actions ← Deploy to GitHub Pages ← Run workflow** (أو ادفع تعديلاً جديداً إلى `main`).
 
 ---
 
@@ -328,7 +330,7 @@ THE-LUXORA-WEBSITE/
 
 ## Aperçu (français)
 
-**THE LUXORA** est une boutique en ligne statique (React 19 + TypeScript + Vite 7 + Tailwind CSS 3) à l'identité noir/or, prête pour **GitHub Pages**. L'arabe (RTL) est la langue par défaut, le français (LTR) s'active en un clic ; les préférences, le panier, les favoris et les commandes sont conservés dans le `localStorage` du navigateur.
+**THE LUXORA** est une boutique en ligne statique (React 19 + TypeScript + Vite 7 + Tailwind CSS 3) à l'identité noir/or, publiée sur **GitHub Pages** : <https://issamhooh.github.io/THE-LUXORA-WEBSITE/>. L'arabe (RTL) est la langue par défaut, le français (LTR) s'active en un clic ; les préférences, le panier, les favoris et les commandes sont conservés dans le `localStorage` du navigateur.
 
 - **Catalogue :** 18 articles dans 5 catégories (parures, colliers, bracelets, boucles d'oreilles, bagues), 8 pièces mises en avant, photos WebP locales, prix de 2 400 à 10 900 DA.
 - **Fonctionnalités :** recherche instantanée (arabe normalisé/français), filtres et tri, page produit avec galerie, tailles obligatoires, liste de souhaits, panier latéral avec jauge de livraison offerte, **livraison dans les 58 wilayas** (5 zones, domicile ou bureau, offerte dès **12 000 DA**), paiement **à la livraison (COD)** ou **virement CCP**, confirmation avec numéro `LX-AAAMMJJ-XXXX`, page « طلباتي / Mes commandes » avec suivi par numéro + téléphone.
@@ -349,7 +351,7 @@ THE-LUXORA-WEBSITE/
   npm run test:all   # build + tests
   ```
 
-- **Déploiement GitHub Pages :** pousser sur `main`, activer **Settings → Pages → Source: GitHub Actions**, définir éventuellement les Variables/Secrets dans **Settings → Secrets and variables → Actions**. Le workflow `.github/workflows/deploy-pages.yml` construit et publie `dist/`. Grâce à `base: './'` et au `HashRouter`, le site fonctionne aussi depuis `https://<utilisateur>.github.io/<dépôt>/`.
+- **Déploiement GitHub Pages :** le dépôt `issamhooh/THE-LUXORA-WEBSITE` est publié via **Settings → Pages → Source: GitHub Actions**. Le workflow `.github/workflows/deploy-pages.yml` construit et publie `dist/` à chaque push sur `main`. Grâce à `base: './'` et au `HashRouter`, le site fonctionne depuis le sous-chemin `https://issamhooh.github.io/THE-LUXORA-WEBSITE/`. Les Variables/Secrets (`VITE_STORE_WHATSAPP`, `VITE_ORDER_WEBHOOK_URL`, etc.) se définissent dans **Settings → Secrets and variables → Actions**, puis on relance le workflow.
 - **Limites :** site statique sans serveur ni base de données ; pas de paiement en ligne ; pas de synchronisation automatique avec les applications de gestion THE LUXORA MANAGEMENT ; le webhook est un envoi « best effort » (`no-cors`) sans accusé de réception ; les commandes sont perdues si les données du navigateur sont effacées ; le catalogue est statique dans `src/data/products.ts`.
 - **Captures d'écran :** voir `docs/screenshots/` (14 images mobile + desktop, régénérées par `tests/e2e/screenshots.spec.ts`).
-- **Licence :** projet privé (`UNLICENSED`).
+- **Licence :** `UNLICENSED` — tous droits réservés (dépôt public pour l'hébergement GitHub Pages).
