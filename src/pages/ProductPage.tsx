@@ -18,14 +18,28 @@ import {
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
 import { Price, QtyControl, SectionHeading, Stars } from '../components/ui'
+import { formatPrice } from '../lib/format'
 import { useStore } from '../context/StoreContext'
-import { discountPercentOf, getCategory, getProduct, PRODUCTS, relatedProducts } from '../data/products'
+import { discountPercentOf } from '../data/products'
 
 export function ProductPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { lang, dir, t, addToCart, setCartOpen, toggleWishlist, isWishlisted, notify } = useStore()
-  const product = getProduct(id)
+  const {
+    lang,
+    dir,
+    t,
+    addToCart,
+    setCartOpen,
+    toggleWishlist,
+    isWishlisted,
+    notify,
+    getProductById,
+    getCategoryById,
+    getRelated,
+    products
+  } = useStore()
+  const product = getProductById(id)
 
   const [activeImage, setActiveImage] = useState(0)
   const [selectedSize, setSelectedSize] = useState<string | undefined>(undefined)
@@ -46,7 +60,7 @@ export function ProductPage() {
     if (product) document.title = `${product.name[lang]} | THE LUXORA`
   }, [product, lang])
 
-  const related = useMemo(() => (product ? relatedProducts(product, 4) : []), [product])
+  const related = useMemo(() => (product ? getRelated(product, 4) : []), [getRelated, product])
 
   if (!product) {
     return (
@@ -61,16 +75,18 @@ export function ProductPage() {
     )
   }
 
-  const category = getCategory(product.category)
+  const category = getCategoryById(product.category)
   const discount = discountPercentOf(product)
   const liked = isWishlisted(product.id)
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight
   const CrumbSep = dir === 'rtl' ? ChevronLeft : ChevronRight
-  const lowStock = product.stock <= 5
+  const lowStock = product.stock > 0 && product.stock <= 5
   const images = product.gallery.length > 0 ? product.gallery : [product.image]
+  const maxQty = Math.max(1, product.stock)
+  const needsSize = !!product.sizes && product.sizes.length > 0
 
   const validateSize = (): boolean => {
-    if (product.sizes && product.sizes.length > 0 && !selectedSize) {
+    if (needsSize && !selectedSize) {
       setSizeError(true)
       return false
     }
@@ -78,14 +94,22 @@ export function ProductPage() {
   }
 
   const handleAddToCart = () => {
+    if (product.stock <= 0) {
+      notify(t.product.outOfStock)
+      return
+    }
     if (!validateSize()) return
-    const ok = addToCart(product.id, selectedSize, qty)
+    const ok = addToCart(product.id, selectedSize, Math.min(qty, maxQty))
     if (ok) setCartOpen(true)
   }
 
   const handleBuyNow = () => {
+    if (product.stock <= 0) {
+      notify(t.product.outOfStock)
+      return
+    }
     if (!validateSize()) return
-    const ok = addToCart(product.id, selectedSize, qty)
+    const ok = addToCart(product.id, selectedSize, Math.min(qty, maxQty))
     if (ok) {
       setCartOpen(false)
       navigate('/checkout')
@@ -142,7 +166,7 @@ export function ProductPage() {
   ]
 
   const trustItems = [
-    { icon: Truck, label: t.product.freeDelivery },
+    { icon: Truck, label: t.product.deliveryAll },
     { icon: Wallet, label: t.product.cod },
     { icon: ShieldCheck, label: t.product.guarantee }
   ]
@@ -335,14 +359,43 @@ export function ProductPage() {
               ) : null}
 
               {/* Qty + actions */}
-              <div className={clsx('flex flex-wrap items-center gap-4', product.sizes && product.sizes.length > 0 ? 'mt-5' : '')}>
+              <div className={clsx('flex flex-wrap items-center gap-x-4 gap-y-2', needsSize ? 'mt-5' : '')}>
                 <div className="flex items-center gap-3">
                   <span className="text-[13px] font-bold text-luxora-cream/90">{t.product.quantity}</span>
-                  <QtyControl value={qty} onChange={setQty} min={1} max={Math.max(1, product.stock)} />
+                  <QtyControl value={Math.min(qty, maxQty)} onChange={setQty} min={1} max={maxQty} />
                 </div>
+                <span className="text-[11.5px] text-luxora-muted" data-testid="stock-hint">
+                  {product.stock > 0
+                    ? `${product.stock} ${lang === 'ar' ? 'متوفرة في المخزون' : 'en stock'}`
+                    : t.product.outOfStock}
+                </span>
+              </div>
+              {qty >= maxQty && product.stock > 0 ? (
+                <p className="mt-2 text-[11.5px] font-semibold text-luxora-gold/85">{t.product.maxStockInCart}</p>
+              ) : null}
+              <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 text-[12px] text-luxora-muted">
+                <span>
+                  {t.product.colorLabel}: <span className="font-bold text-luxora-cream/90">{t.product.colorValue}</span>
+                </span>
+                {needsSize ? (
+                  <>
+                    <span className="text-white/20">•</span>
+                    <span>
+                      {t.product.chooseSize}:{' '}
+                      <span className="font-bold text-luxora-cream/90">{selectedSize ?? t.product.sizeNotChosen}</span>
+                    </span>
+                  </>
+                ) : null}
+                <span className="text-white/20">•</span>
+                <span>
+                  {t.product.quantityTotal}:{' '}
+                  <span className="num font-bold text-luxora-goldLight">
+                    {formatPrice(Math.min(qty, maxQty) * product.price, lang)}
+                  </span>
+                </span>
               </div>
 
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 <button
                   type="button"
                   onClick={handleAddToCart}
@@ -453,7 +506,7 @@ export function ProductPage() {
               </Reveal>
             ))}
           </div>
-          <p className="sr-only">{PRODUCTS.length}</p>
+          <p className="sr-only">{products.length}</p>
         </div>
       </section>
     </>

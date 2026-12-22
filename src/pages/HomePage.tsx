@@ -18,36 +18,37 @@ import {
   Wallet
 } from 'lucide-react'
 import heroImg from '../assets/images/model-square.webp'
-import heroFloatImg from '../assets/images/set-roses.webp'
-import heroSmallImg from '../assets/images/necklace-glove.webp'
+import heroSmallImg from '../assets/images/model-knot.webp'
 import offerImg from '../assets/images/model-oval.webp'
-import storyImg from '../assets/images/model-coin.webp'
-import storySmallImg from '../assets/images/bracelet-card.webp'
-import look1 from '../assets/images/model-triangle.webp'
-import look2 from '../assets/images/set-roses.webp'
-import look3 from '../assets/images/model-oval.webp'
-import look4 from '../assets/images/wear-bracelet.webp'
-import look5 from '../assets/images/model-knot.webp'
-import look6 from '../assets/images/necklace-glove.webp'
+import offerFloatImg from '../assets/images/model-circle.webp'
+import storyImg from '../assets/images/model-triangle.webp'
+import storySmallImg from '../assets/images/model-square.webp'
+import look1 from '../assets/images/model-square.webp'
+import look2 from '../assets/images/model-oval.webp'
+import look3 from '../assets/images/model-triangle.webp'
+import look4 from '../assets/images/model-knot.webp'
+import look5 from '../assets/images/model-circle.webp'
+import look6 from '../assets/images/model-s-prestige.webp'
 import { whatsappUrl } from '../config'
 import { Countdown } from '../components/Countdown'
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading, Stars } from '../components/ui'
 import { useStore } from '../context/StoreContext'
-import { CATEGORIES, CATEGORY_ORDER, PRODUCTS, type CategoryId } from '../data/products'
+import { formatPrice } from '../lib/format'
+import { CATEGORY_ORDER, type CategoryId, type Product } from '../data/products'
 
 type HomeTab = 'all' | CategoryId
 
 const TRUST_ICONS = [Truck, Wallet, ShieldCheck, RotateCcw]
 
 const LOOKBOOK = [
-  { src: look1, alt: 'Set Flèches d’Élégance' },
-  { src: look2, alt: 'Set Perles & Or' },
-  { src: look3, alt: 'Set Oval Cristal' },
-  { src: look4, alt: 'Bracelet doré LUXORA' },
-  { src: look5, alt: 'Set Nœud d’Or' },
-  { src: look6, alt: 'Collier Médaille Royale' }
+  { src: look1, alt: 'Set Carrés Dorés — présentoir velours noir' },
+  { src: look2, alt: 'Set Oval Cristal — présentoir velours noir' },
+  { src: look3, alt: 'Set Flèches d’Élégance — présentoir velours noir' },
+  { src: look4, alt: 'Set Nœud d’Or — présentoir velours noir' },
+  { src: look5, alt: 'Set Cercles d’Or — présentoir velours noir' },
+  { src: look6, alt: 'Set S Prestige — présentoir velours noir' }
 ]
 
 function RotatingSeal() {
@@ -80,7 +81,7 @@ function RotatingSeal() {
 }
 
 export function HomePage() {
-  const { lang, dir, t, addToCart } = useStore()
+  const { lang, dir, t, addToCart, products, categories, getProductById } = useStore()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [tab, setTab] = useState<HomeTab>('all')
@@ -99,10 +100,19 @@ export function HomePage() {
 
   const featured = useMemo(() => {
     if (tab === 'all') {
-      return [...PRODUCTS.filter((p) => p.featured)].sort((a, b) => b.popularity - a.popularity).slice(0, 8)
+      return [...products.filter((p) => p.featured)].sort((a, b) => b.popularity - a.popularity).slice(0, 8)
     }
-    return PRODUCTS.filter((p) => p.category === tab).sort((a, b) => b.popularity - a.popularity)
-  }, [tab])
+    return products.filter((p) => p.category === tab).sort((a, b) => b.popularity - a.popularity)
+  }, [products, tab])
+
+  const heroAvatars = useMemo<Product[]>(() => {
+    const picked = ['set-carres-dores', 'set-s-prestige', 'set-cercles-or']
+      .map((pid) => getProductById(pid))
+      .filter((p): p is Product => !!p)
+    return picked.length > 0 ? picked : products.slice(0, 3)
+  }, [getProductById, products])
+
+  const heroFloatProduct = getProductById('set-s-prestige') ?? products.find((p) => p.featured) ?? products[0]
 
   const waLink = whatsappUrl(
     lang === 'ar' ? 'مرحباً THE LUXORA ✨ أحتاج مساعدة في اختيار قطعة.' : 'Bonjour THE LUXORA ✨ J’ai besoin d’un conseil pour choisir une pièce.'
@@ -168,7 +178,7 @@ export function HomePage() {
               style={{ animationDelay: '320ms' }}
             >
               <div className="flex -space-x-2.5 rtl:space-x-reverse">
-                {[PRODUCTS[0], PRODUCTS[5], PRODUCTS[17]].map((p) => (
+                {heroAvatars.map((p) => (
                   <img
                     key={p.id}
                     src={p.image}
@@ -218,7 +228,7 @@ export function HomePage() {
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5 sm:p-6">
                     <div>
                       <span className="text-[10px] font-bold tracking-[0.2em] text-luxora-goldLight/90">LUXORA</span>
-                      <p className="mt-1 text-sm font-bold text-white sm:text-base">{t.hero.floatName}</p>
+                      <p className="mt-1 text-sm font-bold text-white sm:text-base">{t.hero.imageCaption}</p>
                     </div>
                     <span className="rounded-full border border-white/25 bg-black/35 px-3 py-1 text-[11px] font-semibold text-white/90 backdrop-blur">
                       4.9 ★
@@ -245,25 +255,42 @@ export function HomePage() {
             {/* Floating product card */}
             <div className="absolute bottom-3 start-0 z-20 w-[220px] animate-float rounded-2xl border border-luxora-gold/30 bg-[#100f13]/90 p-3 shadow-modal backdrop-blur-xl sm:bottom-5 sm:start-[-6px] sm:w-[248px]">
               <div className="flex items-center gap-3">
-                <Link to="/product/set-cercles-or" className="h-[64px] w-[56px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]">
-                  <img src={heroFloatImg} alt={t.hero.floatName} className="h-full w-full object-cover" />
+                <Link
+                  to={heroFloatProduct ? `/product/${heroFloatProduct.id}` : '/shop'}
+                  className="h-[64px] w-[56px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]"
+                >
+                  <img
+                    src={heroFloatProduct ? heroFloatProduct.image : heroSmallImg}
+                    alt={heroFloatProduct ? heroFloatProduct.name[lang] : t.hero.floatName}
+                    className="h-full w-full object-cover"
+                  />
                 </Link>
                 <div className="min-w-0 flex-1">
                   <Link
-                    to="/product/set-cercles-or"
+                    to={heroFloatProduct ? `/product/${heroFloatProduct.id}` : '/shop'}
                     className="block truncate text-[13px] font-bold text-luxora-cream transition hover:text-luxora-goldLight"
                   >
-                    {t.hero.floatName}
+                    {heroFloatProduct ? heroFloatProduct.name[lang] : t.hero.floatName}
                   </Link>
                   <p className="mt-0.5 truncate text-[10.5px] text-luxora-muted">{t.hero.floatMeta}</p>
-                  <p className="num mt-1.5 text-[13.5px] font-extrabold text-luxora-goldLight">{t.hero.floatPrice}</p>
+                  <p className="num mt-1.5 text-[13.5px] font-extrabold text-luxora-goldLight">
+                    {heroFloatProduct ? formatPrice(heroFloatProduct.price, lang) : t.hero.floatPrice}
+                  </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => addToCart('set-cercles-or')}
+                  onClick={() => {
+                    if (!heroFloatProduct) return
+                    if (heroFloatProduct.sizes && heroFloatProduct.sizes.length > 0) {
+                      navigate(`/product/${heroFloatProduct.id}`)
+                    } else {
+                      addToCart(heroFloatProduct.id)
+                    }
+                  }}
                   aria-label={t.hero.floatAdd}
                   title={t.hero.floatAdd}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-sheen text-luxora-black shadow-gold transition-transform duration-300 hover:scale-110 active:scale-95"
+                  disabled={!heroFloatProduct || heroFloatProduct.stock <= 0}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-sheen text-luxora-black shadow-gold transition-transform duration-300 hover:scale-110 active:scale-95 disabled:opacity-40"
                 >
                   <Plus className="h-4 w-4" strokeWidth={2.6} />
                 </button>
@@ -311,8 +338,8 @@ export function HomePage() {
         <div className="container-x relative">
           <SectionHeading eyebrow={t.categories.eyebrow} title={t.categories.title} text={t.categories.text} />
           <div className="mt-10 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-5">
-            {CATEGORIES.map((cat, i) => {
-              const wideOnMobile = i === CATEGORIES.length - 1
+            {categories.map((cat, i) => {
+              const wideOnMobile = i === categories.length - 1
               return (
                 <Reveal key={cat.id} delay={i * 70} className={clsx(wideOnMobile && 'col-span-2 lg:col-span-1')}>
                   <Link
@@ -455,7 +482,7 @@ export function HomePage() {
                 <div className="pointer-events-none absolute inset-10 rounded-full bg-luxora-gold/20 blur-[70px]" aria-hidden="true" />
                 <div className="arch relative mx-auto w-[74%] border border-luxora-gold/35 bg-white/[0.03] p-2 shadow-modal">
                   <div className="arch aspect-[4/5] overflow-hidden bg-[#e9dfcf]">
-                    <img src={offerImg} alt={t.offer.floatName} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <img src={offerImg} alt={t.offer.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                   </div>
                 </div>
@@ -463,7 +490,7 @@ export function HomePage() {
                 <div className="absolute bottom-2 start-0 w-[40%] max-w-[160px] animate-float">
                   <div className="arch-sm border border-luxora-gold/40 bg-black/30 p-1.5 shadow-modal backdrop-blur">
                     <div className="arch-sm aspect-[3/4] overflow-hidden bg-[#e9dfcf]">
-                      <img src={heroFloatImg} alt={t.offer.floatName} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                      <img src={offerFloatImg} alt={t.offer.floatName} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     </div>
                     <div className="px-1 pb-0.5 pt-2 text-center">
                       <p className="truncate text-[11px] font-bold text-luxora-cream">{t.offer.floatName}</p>
@@ -564,7 +591,7 @@ export function HomePage() {
       </section>
 
       {/* ================= LOOKBOOK ================= */}
-      <section className="relative overflow-hidden bg-luxora-black pb-10 pt-16 lg:pb-14 lg:pt-24">
+      <section id="lookbook" className="relative scroll-mt-24 overflow-hidden bg-luxora-black pb-10 pt-16 lg:pb-14 lg:pt-24">
         <div className="pointer-events-none absolute inset-0 pattern-zellige opacity-[0.04]" aria-hidden="true" />
         <div className="container-x relative">
           <SectionHeading eyebrow={t.lookbook.eyebrow} title={t.lookbook.title} text={t.lookbook.text} />

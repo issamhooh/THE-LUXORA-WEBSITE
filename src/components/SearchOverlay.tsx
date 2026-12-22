@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Search, TrendingUp, X } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
-import { CATEGORIES, getCategory, PRODUCTS } from '../data/products'
 import { Price } from './ui'
 
 function normalize(value: string): string {
@@ -19,7 +18,7 @@ function normalize(value: string): string {
 }
 
 export function SearchOverlay() {
-  const { searchOpen, setSearchOpen, lang, dir, t } = useStore()
+  const { searchOpen, setSearchOpen, lang, dir, t, products, categories, getCategoryById } = useStore()
   const [query, setQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
@@ -45,8 +44,8 @@ export function SearchOverlay() {
     const q = normalize(query)
     if (!q) return []
     const tokens = q.split(' ').filter(Boolean)
-    return PRODUCTS.filter((product) => {
-      const category = getCategory(product.category)
+    return products.filter((product) => {
+      const category = getCategoryById(product.category)
       const haystack = normalize(
         [
           product.name.ar,
@@ -60,14 +59,14 @@ export function SearchOverlay() {
       )
       return tokens.every((token) => haystack.includes(token))
     }).slice(0, 8)
-  }, [query])
+  }, [getCategoryById, products, query])
 
   if (!searchOpen) return null
 
   const close = () => setSearchOpen(false)
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight
   const popular = lang === 'ar' ? ['طقم', 'عقد', 'أسورة', 'خاتم', 'أقراط'] : ['set', 'collier', 'bracelet', 'bague', 'boucles']
-  const topProducts = [...PRODUCTS].sort((a, b) => b.popularity - a.popularity).slice(0, 4)
+  const topProducts = [...products].sort((a, b) => b.popularity - a.popularity).slice(0, 4)
   const shown = query.trim() ? results : topProducts
 
   const goToShop = (searchQuery: string) => {
@@ -154,7 +153,7 @@ export function SearchOverlay() {
                     <img src={product.image} alt={product.name[lang]} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10.5px] font-bold text-luxora-gold">{getCategory(product.category).name[lang]}</span>
+                    <span className="text-[10.5px] font-bold text-luxora-gold">{getCategoryById(product.category).name[lang]}</span>
                     <p className="mt-0.5 line-clamp-1 text-sm font-bold text-luxora-cream">{product.name[lang]}</p>
                     <Price price={product.price} compareAt={product.compareAt} lang={lang} size="sm" className="mt-1.5" />
                   </div>
@@ -171,7 +170,7 @@ export function SearchOverlay() {
             </button>
           ) : (
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <button
                   key={cat.id}
                   type="button"

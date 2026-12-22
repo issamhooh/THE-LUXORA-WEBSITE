@@ -2,10 +2,11 @@ import { STORE_CONFIG, whatsappUrl } from '../config'
 import type { Lang } from '../i18n'
 import { findWilaya, wilayaLabel } from '../data/wilayas'
 import { formatPrice, normalizeAlgerianMobile } from './format'
-import { deliveryEstimate, shippingFee, type DeliveryMethod, type PaymentMethod } from './shipping'
-import { getProduct, type Localized } from '../data/products'
+import { deliveryEstimate, type DeliveryMethod, type PaymentMethod } from './shipping'
+import { getProductFrom, PRODUCTS, type Localized, type Product } from '../data/products'
 
 export type OrderStatus = 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled'
+export const ORDER_STATUSES: OrderStatus[] = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
 
 export interface CartLine {
   productId: string
@@ -44,12 +45,14 @@ export interface Order {
   status: OrderStatus
   items: OrderLine[]
   subtotal: number
+  /** Delivery fees are confirmed with the store and never displayed; kept at 0 for schema compatibility. */
   shipping: number
   total: number
   deliveryMethod: DeliveryMethod
   paymentMethod: PaymentMethod
   customer: CustomerInfo
   remoteForwarded?: boolean
+  updatedAt?: string
 }
 
 export function orderLineTotal(line: Pick<OrderLine, 'price' | 'qty'>): number {
@@ -84,25 +87,33 @@ export function generateOrderNumber(existing: string[] = []): string {
   return `LX-${datePart}-${randomDigits(6)}`
 }
 
-export function buildOrder(draft: OrderDraft, existingNumbers: string[] = []): Order {
+export function buildOrder(
+  draft: OrderDraft,
+  existingNumbers: string[] = [],
+  products: Product[] = PRODUCTS
+): Order {
   const items: OrderLine[] = draft.items.flatMap((line) => {
-    const product = getProduct(line.productId)
-    if (!product) return []
+    const product = getProductFrom(products, line.productId)
+    if (!product || product.stock <= 0) return []
+    const requested = Math.max(1, Math.floor(Number(line.qty) || 1))
+    const qty = Math.min(product.stock, requested)
+    const size = product.sizes && product.sizes.length > 0 ? line.size : undefined
     return [
       {
         productId: product.id,
         name: product.name,
-        size: line.size,
+        size,
         price: product.price,
-        qty: Math.max(1, Math.floor(line.qty)),
+        qty,
         image: product.image
       }
     ]
   })
   const subtotal = items.reduce((sum, line) => sum + orderLineTotal(line), 0)
-  const shipping = shippingFee(draft.customer.wilayaCode, draft.deliveryMethod, subtotal)
   const number = generateOrderNumber(existingNumbers)
-  const total = subtotal + shipping
+  // Delivery fees are never displayed on the site; orders total the items only.
+  const shipping = 0
+  const total = subtotal
   return {
     number,
     createdAt: new Date().toISOString(),
@@ -135,6 +146,56 @@ export function isValidStoredOrder(value: unknown): value is Order {
     !!order.customer &&
     typeof order.customer.phone === 'string'
   )
+}
+
+/**
+ * Normalizes an order loaded from storage. Older orders may include delivery fees:
+ * they are migrated to items-only totals so delivery prices are never displayed.
+ */
+export function normalizeStoredOrder(order: Order): Order {
+  const rawItems = Array.isArray(order.items) ? order.items : []
+  const items: OrderLine[] = rawItems.flatMap((item) => {
+    if (!item || typeof item !== 'object') return []
+    const name = item.name && typeof item.name === 'object' ? item.name : { ar: '', fr: '' }
+    const price = Number.isFinite(Number(item.price)) ? Math.max(0, Number(item.price)) : 0
+    const qty = Math.max(1, Math.floor(Number(item.qty) || 1))
+    return [
+      {
+        productId: typeof item.productId === 'string' ? item.productId : '',
+        name: { ar: String(name.ar ?? ''), fr: String(name.fr ?? '') },
+        size: typeof item.size === 'string' ? item.size : undefined,
+        price,
+        qty,
+        image: typeof item.image === 'string' ? item.image : ''
+      }
+    ]
+  })
+  const subtotal = items.reduce((sum, line) => sum + orderLineTotal(line), 0)
+  const status = ORDER_STATUSES.includes(order.status) ? order.status : 'pending'
+  const customer: CustomerInfo = {
+    fullName: typeof order.customer?.fullName === 'string' ? order.customer.fullName : '',
+    phone: typeof order.customer?.phone === 'string' ? order.customer.phone : '',
+    wilayaCode: Number.isFinite(Number(order.customer?.wilayaCode)) ? Number(order.customer.wilayaCode) : 0,
+    commune: typeof order.customer?.commune === 'string' ? order.customer.commune : '',
+    address: typeof order.customer?.address === 'string' ? order.customer.address : '',
+    note: typeof order.customer?.note === 'string' ? order.customer.note : undefined
+  }
+  const normalized: Order = {
+    number: order.number,
+    createdAt: order.createdAt,
+    status,
+    items,
+    subtotal,
+    shipping: 0,
+    total: subtotal,
+    deliveryMethod: order.deliveryMethod === 'desk' ? 'desk' : 'home',
+    paymentMethod: order.paymentMethod === 'ccp' ? 'ccp' : 'cod',
+    customer
+  }
+  if (order.remoteForwarded) normalized.remoteForwarded = true
+  if (typeof order.updatedAt === 'string') normalized.updatedAt = order.updatedAt
+  if (customer.note === undefined) delete normalized.customer.note
+  return normalized
 }
 
 export function buildOrderMessage(order: Order, lang: Lang): string {
@@ -170,7 +231,7 @@ export function buildOrderMessage(order: Order, lang: Lang): string {
       ...lines,
       '',
       `المجموع الفرعي: ${formatPrice(order.subtotal, 'ar')}`,
-      `التوصيل: ${order.shipping === 0 ? 'مجاني 🎁' : formatPrice(order.shipping, 'ar')}`,
+      'التوصيل: يُحدد لاحقاً',
       `*الإجمالي: ${formatPrice(order.total, 'ar')}*`,
       ...(order.customer.note ? ['', `📝 ملاحظات: ${order.customer.note}`] : []),
       '',
@@ -194,7 +255,7 @@ export function buildOrderMessage(order: Order, lang: Lang): string {
     ...lines,
     '',
     `Sous-total : ${formatPrice(order.subtotal, 'fr')}`,
-    `Livraison : ${order.shipping === 0 ? 'offerte 🎁' : formatPrice(order.shipping, 'fr')}`,
+    'Livraison : À confirmer',
     `*Total : ${formatPrice(order.total, 'fr')}*`,
     ...(order.customer.note ? ['', `📝 Notes : ${order.customer.note}`] : []),
     '',

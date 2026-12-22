@@ -58,7 +58,18 @@ export const WILAYAS: Array<{ code: number; ar: string; fr: string }> = [
   { code: 55, ar: 'تقرت', fr: 'Touggourt' },
   { code: 56, ar: 'جانت', fr: 'Djanet' },
   { code: 57, ar: 'المغير', fr: "El M'Ghair" },
-  { code: 58, ar: 'المنيعة', fr: 'El Meniaa' }
+  { code: 58, ar: 'المنيعة', fr: 'El Meniaa' },
+  { code: 59, ar: 'آفلو', fr: 'Aflou' },
+  { code: 60, ar: 'بريكة', fr: 'Barika' },
+  { code: 61, ar: 'القنطرة', fr: 'El Kantara' },
+  { code: 62, ar: 'بئر العاتر', fr: 'Bir El Ater' },
+  { code: 63, ar: 'العريشة', fr: 'El Aricha' },
+  { code: 64, ar: 'قصر الشلالة', fr: 'Ksar Chellala' },
+  { code: 65, ar: 'عين وسارة', fr: 'Aïn Oussara' },
+  { code: 66, ar: 'مسعد', fr: 'Messaad' },
+  { code: 67, ar: 'قصر البخاري', fr: 'Ksar El Boukhari' },
+  { code: 68, ar: 'بوسعادة', fr: 'Bou Saâda' },
+  { code: 69, ar: 'الأبيض سيدي الشيخ', fr: 'El Abiodh Sidi Cheikh' }
 ]
 
 export function findWilaya(code: number | string | null | undefined): { code: number; ar: string; fr: string } | undefined {

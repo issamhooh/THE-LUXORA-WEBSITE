@@ -48,7 +48,7 @@ test.describe('Documentation screenshots', () => {
 
     // Shop
     await page.goto('/#/shop')
-    await expect(page.locator('[data-testid="product-card"]')).toHaveCount(18)
+    await expect(page.locator('[data-testid="product-card"]')).toHaveCount(19)
     await scrollThrough(page)
     await waitForImages(page)
     await save('shop')

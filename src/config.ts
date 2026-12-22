@@ -14,7 +14,6 @@ export function normalizePhone(raw: string): string {
 
 export const STORE_CONFIG = {
   name: 'THE LUXORA',
-  freeShippingThreshold: 12000,
   /** Optional at build time: VITE_STORE_WHATSAPP=2135XXXXXXXX */
   whatsappNumber: normalizePhone((env.VITE_STORE_WHATSAPP as string | undefined) ?? ''),
   /** Optional JSON order webhook: VITE_ORDER_WEBHOOK_URL=https://... */
@@ -23,6 +22,7 @@ export const STORE_CONFIG = {
   email: ((env.VITE_STORE_EMAIL as string | undefined) ?? '').trim()
 }
 
+/** Builds a wa.me link when the store WhatsApp number is configured. */
 export function whatsappUrl(text: string): string | null {
   if (!STORE_CONFIG.whatsappNumber) return null
   return `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`

@@ -4,7 +4,8 @@ export const STORAGE_KEYS = {
   cart: `${PREFIX}cart`,
   wishlist: `${PREFIX}wishlist`,
   orders: `${PREFIX}orders`,
-  lang: `${PREFIX}lang`
+  lang: `${PREFIX}lang`,
+  catalog: `${PREFIX}catalog`
 } as const
 
 export function loadJSON<T>(key: string, fallback: T): T {
@@ -25,5 +26,14 @@ export function saveJSON(key: string, value: unknown): void {
     window.localStorage.setItem(key, JSON.stringify(value))
   } catch {
     // Storage can be full or disabled (private mode); the UI keeps working in memory.
+  }
+}
+
+export function removeStored(key: string): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.removeItem(key)
+  } catch {
+    // Ignore unavailable storage.
   }
 }

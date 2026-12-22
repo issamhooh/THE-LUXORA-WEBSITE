@@ -3,9 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
-import { STORE_CONFIG } from '../config'
 import { formatPrice } from '../lib/format'
-import { isFreeShipping, remainingForFreeShipping } from '../lib/shipping'
 
 export function CartDrawer() {
   const {
@@ -40,9 +38,6 @@ export function CartDrawer() {
   if (!cartOpen) return null
 
   const Arrow = dir === 'rtl' ? ArrowLeft : ArrowRight
-  const remaining = remainingForFreeShipping(subtotal)
-  const free = isFreeShipping(subtotal) && subtotal > 0
-  const progress = Math.min(100, Math.round((subtotal / STORE_CONFIG.freeShippingThreshold) * 100))
   const close = () => setCartOpen(false)
 
   return createPortal(
@@ -87,96 +82,80 @@ export function CartDrawer() {
           </div>
         ) : (
           <>
-            {/* Free shipping progress */}
-            <div className="border-b border-white/[0.07] px-5 py-4 sm:px-6">
-              <div className="flex items-center gap-2 text-[12.5px] font-semibold text-luxora-goldLight">
-                <Truck className="h-4 w-4 shrink-0" />
-                <span>
-                  {free
-                    ? t.cart.freeReached
-                    : t.cart.freeRemaining.replace('{amount}', formatPrice(remaining, lang))}
-                </span>
-              </div>
-              <div
-                className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]"
-                role="progressbar"
-                aria-label={t.cart.progressLabel}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={progress}
-              >
-                <div
-                  className="h-full rounded-full bg-gold-sheen transition-all duration-500"
-                  style={{ width: `${Math.max(4, progress)}%` }}
-                />
-              </div>
-            </div>
-
             {/* Items */}
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 sm:px-6">
-              {detailedCart.map((line) => (
-                <div
-                  key={`${line.productId}-${line.size ?? 'one'}`}
-                  className="flex gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-2.5"
-                >
-                  <Link
-                    to={`/product/${line.productId}`}
-                    onClick={close}
-                    className="relative h-[104px] w-[84px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]"
+              {detailedCart.map((line) => {
+                const atMax = line.qty >= line.product.stock
+                return (
+                  <div
+                    key={`${line.productId}-${line.size ?? 'one'}`}
+                    className="flex gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-2.5"
                   >
-                    <img src={line.product.image} alt={line.product.name[lang]} className="h-full w-full object-cover" />
-                  </Link>
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        to={`/product/${line.productId}`}
-                        onClick={close}
-                        className="line-clamp-2 text-[13.5px] font-bold leading-snug text-luxora-cream transition hover:text-luxora-goldLight"
-                      >
-                        {line.product.name[lang]}
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => removeFromCart(line.productId, line.size)}
-                        aria-label={t.cart.remove}
-                        className="shrink-0 rounded-full p-1.5 text-luxora-muted/70 transition hover:bg-luxora-danger/10 hover:text-luxora-danger"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
-                    {line.size ? (
-                      <span className="num mt-1 inline-flex w-fit rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-semibold text-luxora-muted">
-                        {t.cart.size}: {line.size}
-                      </span>
-                    ) : null}
-                    <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-                      <div className="inline-flex h-8 items-center rounded-full border border-white/12 bg-white/[0.04]">
+                    <Link
+                      to={`/product/${line.productId}`}
+                      onClick={close}
+                      className="relative h-[104px] w-[84px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]"
+                    >
+                      <img src={line.product.image} alt={line.product.name[lang]} className="h-full w-full object-cover" />
+                    </Link>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          to={`/product/${line.productId}`}
+                          onClick={close}
+                          className="line-clamp-2 text-[13.5px] font-bold leading-snug text-luxora-cream transition hover:text-luxora-goldLight"
+                        >
+                          {line.product.name[lang]}
+                        </Link>
                         <button
                           type="button"
-                          onClick={() => updateQty(line.productId, line.size, line.qty - 1)}
-                          aria-label="minus"
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight"
+                          onClick={() => removeFromCart(line.productId, line.size)}
+                          aria-label={t.cart.remove}
+                          className="shrink-0 rounded-full p-1.5 text-luxora-muted/70 transition hover:bg-luxora-danger/10 hover:text-luxora-danger"
                         >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="num min-w-6 text-center text-[13px] font-bold">{line.qty}</span>
-                        <button
-                          type="button"
-                          onClick={() => updateQty(line.productId, line.size, line.qty + 1)}
-                          disabled={line.qty >= line.product.stock}
-                          aria-label="plus"
-                          className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight disabled:opacity-30"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
-                      <span className="num text-sm font-extrabold text-luxora-goldLight">
-                        {formatPrice(line.lineTotal, lang)}
-                      </span>
+                      {line.size ? (
+                        <span className="num mt-1 inline-flex w-fit rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] font-semibold text-luxora-muted">
+                          {t.cart.size}: {line.size}
+                        </span>
+                      ) : null}
+                      <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+                        <div className="inline-flex h-8 items-center rounded-full border border-white/12 bg-white/[0.04]">
+                          <button
+                            type="button"
+                            onClick={() => updateQty(line.productId, line.size, line.qty - 1)}
+                            aria-label={t.cart.decrease}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight"
+                          >
+                            <Minus className="h-3.5 w-3.5" />
+                          </button>
+                          <span className="num min-w-6 text-center text-[13px] font-bold" data-testid={`cart-qty-${line.productId}`}>
+                            {line.qty}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => updateQty(line.productId, line.size, line.qty + 1)}
+                            disabled={atMax}
+                            aria-label={t.cart.increase}
+                            title={atMax ? t.cart.maxStock : undefined}
+                            className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight disabled:opacity-30"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                        <span className="num text-sm font-extrabold text-luxora-goldLight">
+                          {formatPrice(line.lineTotal, lang)}
+                        </span>
+                      </div>
+                      {atMax ? (
+                        <p className="mt-1.5 text-[10.5px] font-semibold text-luxora-gold/80">{t.cart.maxStock}</p>
+                      ) : null}
                     </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
 
             {/* Footer */}

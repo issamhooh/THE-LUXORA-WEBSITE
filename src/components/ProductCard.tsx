@@ -1,26 +1,40 @@
 import clsx from 'clsx'
-import { Heart, Plus } from 'lucide-react'
+import { Check, Heart, Plus } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useStore } from '../context/StoreContext'
-import { discountPercentOf, getCategory, type Product } from '../data/products'
+import { discountPercentOf, type Product } from '../data/products'
 import { Price, Stars } from './ui'
 
 export function ProductCard({ product, tone = 'light' }: { product: Product; tone?: 'light' | 'dark' }) {
-  const { lang, t, addToCart, toggleWishlist, isWishlisted } = useStore()
+  const { lang, t, addToCart, toggleWishlist, isWishlisted, getCategoryById } = useStore()
   const navigate = useNavigate()
-  const category = getCategory(product.category)
+  const [justAdded, setJustAdded] = useState(false)
+  const timerRef = useRef<number | null>(null)
+  const category = getCategoryById(product.category)
   const discount = discountPercentOf(product)
   const liked = isWishlisted(product.id)
   const light = tone === 'light'
-  const secondary = product.gallery[1] ?? product.image
+  const secondary = product.gallery.find((img) => img && img !== product.image) ?? product.image
+  const needsSize = !!product.sizes && product.sizes.length > 0
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current)
+    }
+  }, [])
 
   const handleQuickAdd = () => {
     if (product.stock <= 0) return
-    if (product.sizes && product.sizes.length > 0) {
+    if (needsSize) {
       navigate(`/product/${product.id}`)
       return
     }
-    addToCart(product.id)
+    const ok = addToCart(product.id, undefined, 1)
+    if (!ok) return
+    setJustAdded(true)
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setJustAdded(false), 1500)
   }
 
   return (
@@ -101,11 +115,19 @@ export function ProductCard({ product, tone = 'light' }: { product: Product; ton
           <button
             type="button"
             onClick={handleQuickAdd}
-            aria-label={t.featured.add}
-            title={t.featured.add}
-            className="absolute bottom-3 end-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-gold-sheen text-luxora-black shadow-gold transition-all duration-300 hover:scale-105 active:scale-95 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100"
+            aria-label={needsSize ? `${t.featured.add} — ${t.product.chooseSize}` : t.featured.add}
+            title={needsSize ? `${t.featured.add} — ${t.product.chooseSize}` : t.featured.add}
+            data-testid={`quick-add-${product.id}`}
+            className={clsx(
+              'absolute bottom-3 end-3 z-10 flex h-11 w-11 items-center justify-center rounded-full shadow-gold transition-all duration-300 hover:scale-105 active:scale-95 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100',
+              justAdded ? 'bg-emerald-400 text-luxora-black' : 'bg-gold-sheen text-luxora-black'
+            )}
           >
-            <Plus className="h-5 w-5" strokeWidth={2.6} />
+            {justAdded ? (
+              <Check className="h-5 w-5" strokeWidth={2.8} />
+            ) : (
+              <Plus className="h-5 w-5" strokeWidth={2.6} />
+            )}
           </button>
         ) : (
           <span className="absolute bottom-3 end-3 z-10 rounded-full bg-luxora-black/85 px-3 py-1.5 text-[11px] font-bold text-luxora-cream backdrop-blur">

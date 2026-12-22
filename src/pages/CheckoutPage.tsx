@@ -7,15 +7,18 @@ import {
   Building2,
   Check,
   CircleAlert,
-  Gift,
+  Clock,
   Loader2,
   Lock,
   MapPin,
   MessageCircle,
+  Minus,
   Phone,
+  Plus,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
+  Trash2,
   Truck,
   User,
   Wallet
@@ -27,8 +30,6 @@ import {
   deliveryEstimate,
   deliveryMethodLabel,
   paymentMethodLabel,
-  shippingFee,
-  zoneFee,
   type DeliveryMethod,
   type PaymentMethod
 } from '../lib/shipping'
@@ -63,7 +64,17 @@ const INITIAL_FORM: FormState = {
 }
 
 export function CheckoutPage() {
-  const { lang, dir, t, detailedCart, subtotal, placeOrder, cartCount } = useStore()
+  const {
+    lang,
+    dir,
+    t,
+    detailedCart,
+    subtotal,
+    placeOrder,
+    cartCount,
+    updateQty,
+    removeFromCart
+  } = useStore()
   const navigate = useNavigate()
   const [form, setForm] = useState<FormState>(INITIAL_FORM)
   const [errors, setErrors] = useState<FieldErrors>({})
@@ -77,12 +88,8 @@ export function CheckoutPage() {
   }, [])
 
   const wilayaCode = form.wilayaCode ? Number(form.wilayaCode) : null
-  const shipping = wilayaCode ? shippingFee(wilayaCode, form.delivery, subtotal) : null
-  const total = subtotal + (shipping ?? 0)
-  const homeFee = zoneFee(wilayaCode, 'home')
-  const deskFee = zoneFee(wilayaCode, 'desk')
-  const freeShipping = wilayaCode !== null && subtotal >= STORE_CONFIG.freeShippingThreshold
-  const remaining = Math.max(0, STORE_CONFIG.freeShippingThreshold - subtotal)
+  // Delivery fees are confirmed with the store and never shown; the order totals items only.
+  const total = subtotal
   const estimate = deliveryEstimate(wilayaCode, lang)
 
   const titleParts = useMemo(() => {
@@ -100,7 +107,7 @@ export function CheckoutPage() {
   const validate = (): FieldErrors => {
     const next: FieldErrors = {}
     if (form.fullName.trim().length < 2) next.fullName = t.checkout.errors.fullName
-    if (!isValidAlgerianMobile(form.phone)) next.phone = t.checkout.errors.phone
+    if (!isValidAlgerianMobile(form.phone.trim())) next.phone = t.checkout.errors.phone
     if (!wilayaCode || !WILAYAS.some((w) => w.code === wilayaCode)) next.wilayaCode = t.checkout.errors.wilaya
     if (form.commune.trim().length < 2) next.commune = t.checkout.errors.commune
     if (form.address.trim().length < 10) next.address = t.checkout.errors.address
@@ -408,9 +415,9 @@ export function CheckoutPage() {
               <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t.checkout.deliveryTitle}>
                 {(
                   [
-                    { id: 'home', icon: Truck, title: t.checkout.home, desc: t.checkout.homeDesc, fee: homeFee },
-                    { id: 'desk', icon: Building2, title: t.checkout.desk, desc: t.checkout.deskDesc, fee: deskFee }
-                  ] as Array<{ id: DeliveryMethod; icon: typeof Truck; title: string; desc: string; fee: number | null }>
+                    { id: 'home', icon: Truck, title: t.checkout.home, desc: t.checkout.homeDesc },
+                    { id: 'desk', icon: Building2, title: t.checkout.desk, desc: t.checkout.deskDesc }
+                  ] as Array<{ id: DeliveryMethod; icon: typeof Truck; title: string; desc: string }>
                 ).map((option) => {
                   const active = form.delivery === option.id
                   return (
@@ -438,14 +445,15 @@ export function CheckoutPage() {
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-bold text-luxora-cream">{option.title}</span>
                         <span className="mt-1 block text-[11.5px] leading-5 text-luxora-muted">{option.desc}</span>
-                        <span className="num mt-2.5 inline-flex items-center rounded-full border border-luxora-gold/25 bg-black/25 px-2.5 py-1 text-[11px] font-bold text-luxora-goldLight">
-                          {freeShipping ? (
-                            t.cart.free
-                          ) : option.fee !== null ? (
-                            formatPrice(option.fee, lang)
+                        <span className="num mt-2.5 inline-flex items-center gap-1 rounded-full border border-luxora-gold/25 bg-black/25 px-2.5 py-1 text-[11px] font-bold text-luxora-goldLight">
+                          {wilayaCode ? (
+                            <>
+                              <Clock className="h-3 w-3" />
+                              {estimate}
+                            </>
                           ) : (
                             <>
-                              <Sparkles className="me-1 h-3 w-3" />
+                              <Sparkles className="h-3 w-3" />
                               {t.checkout.pickWilaya}
                             </>
                           )}
@@ -574,80 +582,107 @@ export function CheckoutPage() {
                 </span>
               </div>
 
-              {/* Items */}
-              <ul className="max-h-[300px] space-y-3 overflow-y-auto px-5 py-4 sm:px-6">
-                {detailedCart.map((line) => (
-                  <li key={`${line.productId}-${line.size ?? 'one'}`} className="flex items-center gap-3">
-                    <div className="relative h-[68px] w-[54px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]">
-                      <img src={line.product.image} alt={line.product.name[lang]} className="h-full w-full object-cover" />
-                      <span className="num absolute -end-0 -top-0 flex h-[20px] min-w-[20px] items-center justify-center rounded-bs-xl bg-luxora-gold px-1 text-[10.5px] font-extrabold text-luxora-black">
-                        ×{line.qty}
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-1 text-[13px] font-bold text-luxora-cream">{line.product.name[lang]}</p>
-                      <p className="mt-0.5 text-[11px] text-luxora-muted">
-                        {line.size ? `${t.cart.size}: ${line.size} · ` : ''}
-                        <span className="num">{formatPrice(line.product.price, lang)}</span>
-                      </p>
-                    </div>
-                    <span className="num shrink-0 text-[13px] font-extrabold text-luxora-goldLight">
-                      {formatPrice(line.lineTotal, lang)}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Free shipping progress / gift */}
-              <div className="border-t border-white/[0.07] px-5 py-4 sm:px-6">
-                {freeShipping ? (
-                  <p className="flex items-center gap-2 rounded-xl bg-luxora-gold/10 px-3.5 py-2.5 text-xs font-bold text-luxora-goldLight">
-                    <Gift className="h-4 w-4 shrink-0" />
-                    {t.checkout.freeReached}
-                  </p>
-                ) : (
-                  <>
-                    <p className="flex items-center gap-2 text-xs font-semibold text-luxora-goldLight">
-                      <Gift className="h-4 w-4 shrink-0" />
-                      {t.checkout.freeHint.replace('{amount}', formatPrice(remaining, lang))}
-                    </p>
-                    <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.08]">
-                      <div
-                        className="h-full rounded-full bg-gold-sheen transition-all duration-500"
-                        style={{ width: `${Math.min(100, Math.max(4, Math.round((subtotal / STORE_CONFIG.freeShippingThreshold) * 100)))}%` }}
-                      />
-                    </div>
-                  </>
-                )}
+              {/* Items (editable quantities) */}
+              <div className="px-5 pt-4 sm:px-6">
+                <p className="text-[11.5px] leading-5 text-luxora-muted/80">{t.checkout.qtyEditHint}</p>
               </div>
+              <ul className="max-h-[320px] space-y-2.5 overflow-y-auto px-5 py-3 sm:px-6" data-testid="checkout-items">
+                {detailedCart.map((line) => {
+                  const atMax = line.qty >= line.product.stock
+                  return (
+                    <li
+                      key={`${line.productId}-${line.size ?? 'one'}`}
+                      className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-2.5"
+                    >
+                      <div className="flex gap-3">
+                        <Link
+                          to={`/product/${line.productId}`}
+                          className="relative h-[68px] w-[54px] shrink-0 overflow-hidden rounded-xl bg-[#e9dfcf]"
+                        >
+                          <img src={line.product.image} alt={line.product.name[lang]} className="h-full w-full object-cover" />
+                        </Link>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <Link
+                              to={`/product/${line.productId}`}
+                              className="line-clamp-2 text-[13px] font-bold leading-snug text-luxora-cream transition hover:text-luxora-goldLight"
+                            >
+                              {line.product.name[lang]}
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => removeFromCart(line.productId, line.size)}
+                              aria-label={`${t.cart.remove} — ${line.product.name[lang]}`}
+                              className="shrink-0 rounded-full p-1 text-luxora-muted/70 transition hover:bg-luxora-danger/10 hover:text-luxora-danger"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                          <p className="mt-0.5 text-[11px] text-luxora-muted">
+                            {line.size ? `${t.cart.size}: ${line.size} · ` : ''}
+                            <span className="num">{formatPrice(line.product.price, lang)}</span>
+                          </p>
+                          <div className="mt-2 flex items-center justify-between gap-2">
+                            <div className="inline-flex h-8 items-center rounded-full border border-white/12 bg-white/[0.04]">
+                              <button
+                                type="button"
+                                onClick={() => updateQty(line.productId, line.size, line.qty - 1)}
+                                aria-label={t.cart.decrease}
+                                className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight"
+                              >
+                                <Minus className="h-3 w-3" />
+                              </button>
+                              <span
+                                className="num min-w-6 text-center text-[12.5px] font-bold text-luxora-cream"
+                                data-testid={`summary-qty-${line.productId}`}
+                              >
+                                {line.qty}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => updateQty(line.productId, line.size, line.qty + 1)}
+                                disabled={atMax}
+                                aria-label={t.cart.increase}
+                                title={atMax ? t.cart.maxStock : undefined}
+                                className="flex h-8 w-8 items-center justify-center rounded-full text-luxora-cream transition hover:bg-luxora-gold/15 hover:text-luxora-goldLight disabled:opacity-30"
+                              >
+                                <Plus className="h-3 w-3" />
+                              </button>
+                            </div>
+                            <span className="num text-[13px] font-extrabold text-luxora-goldLight">
+                              {formatPrice(line.lineTotal, lang)}
+                            </span>
+                          </div>
+                          {atMax ? (
+                            <p className="mt-1 text-[10.5px] font-semibold text-luxora-gold/80">{t.cart.maxStock}</p>
+                          ) : null}
+                        </div>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
 
               {/* Totals */}
               <div className="space-y-2.5 border-t border-white/[0.07] px-5 py-4 text-sm sm:px-6">
                 <div className="flex items-center justify-between text-luxora-muted">
                   <span>{t.checkout.subtotal}</span>
-                  <span className="num font-semibold text-luxora-cream">{formatPrice(subtotal, lang)}</span>
+                  <span className="num font-semibold text-luxora-cream" data-testid="checkout-subtotal">{formatPrice(subtotal, lang)}</span>
                 </div>
-                <div className="flex items-center justify-between text-luxora-muted">
+                <div className="flex items-center justify-between gap-3 text-luxora-muted">
                   <span>
                     {t.checkout.shipping}
-                    {wilayaCode ? (
-                      <span className="ms-1.5 text-[11px] text-luxora-muted/70">({deliveryMethodLabel(form.delivery, lang)})</span>
-                    ) : null}
+                    <span className="ms-1.5 text-[11px] text-luxora-muted/70">({deliveryMethodLabel(form.delivery, lang)})</span>
                   </span>
-                  {shipping === null ? (
-                    <span className="text-xs font-medium text-luxora-muted/80" data-testid="checkout-shipping">{t.checkout.shippingTbd}</span>
-                  ) : shipping === 0 ? (
-                    <span className="font-bold text-luxora-success" data-testid="checkout-shipping">{t.cart.free}</span>
-                  ) : (
-                    <span className="num font-semibold text-luxora-cream" data-testid="checkout-shipping">{formatPrice(shipping, lang)}</span>
-                  )}
+                  <span className="text-xs font-semibold text-luxora-goldLight" data-testid="checkout-shipping">{t.checkout.shippingTbd}</span>
                 </div>
-                {wilayaCode ? (
-                  <div className="flex items-center justify-between text-[11.5px] text-luxora-muted/80">
-                    <span>{t.checkout.paymentTitle}</span>
-                    <span className="font-semibold text-luxora-goldLight">{paymentMethodLabel(form.payment, lang)}</span>
-                  </div>
-                ) : null}
+                <div className="flex items-center justify-between gap-3 text-[11.5px] text-luxora-muted/80">
+                  <span>{t.checkout.paymentTitle}</span>
+                  <span className="font-semibold text-luxora-goldLight">{paymentMethodLabel(form.payment, lang)}</span>
+                </div>
+                <p className="border-t border-white/[0.06] pt-2.5 text-[11px] leading-5 text-luxora-muted/70">
+                  {t.checkout.shippingNote}
+                </p>
               </div>
 
               <div className="border-t border-luxora-gold/20 bg-white/[0.025] px-5 py-5 sm:px-6">
@@ -656,7 +691,7 @@ export function CheckoutPage() {
                   <span className="num text-2xl font-extrabold text-luxora-goldLight" data-testid="checkout-total">{formatPrice(total, lang)}</span>
                 </div>
                 <p className="mt-1.5 text-[11px] text-luxora-muted/75">
-                  {shipping === null ? t.checkout.shippingTbd : freeShipping ? t.checkout.freeReached : `${t.checkout.deliveryEstimate}: ${estimate}`}
+                  {wilayaCode ? `${t.checkout.deliveryEstimate}: ${estimate}` : t.checkout.shippingTbd}
                 </p>
 
                 {/* Desktop submit */}

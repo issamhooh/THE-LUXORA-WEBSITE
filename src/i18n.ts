@@ -17,11 +17,11 @@ export const ar = {
     orders: 'طلباتي'
   },
   announce: [
-    'توصيل إلى 58 ولاية',
+    'توصيل إلى 69 ولاية',
     'الدفع عند الاستلام',
-    'توصيل مجاني للطلبات فوق 12,000 دج',
+    'علبة هدايا فاخرة مع كل طلب',
     'ضمان الجودة 6 أشهر',
-    'علبة هدايا فاخرة مع كل طلب'
+    'أكسسوارات ذهبية مقاومة للماء'
   ],
   hero: {
     eyebrow: 'مجموعة 2026 — إصدار محدود',
@@ -33,22 +33,23 @@ export const ar = {
     proofTitle: '4.9/5',
     proofText: '+520 زبونة راضية عن اختياراتها',
     stats: [
-      { value: '58 ولاية', label: 'توصيل لباب دارك' },
+      { value: '69 ولاية', label: 'توصيل لباب دارك' },
       { value: '24–48 س', label: 'تحضير وإرسال سريع' },
       { value: '6 أشهر', label: 'ضمان ضد عيوب الصنع' }
     ],
-    floatName: 'طقم دوائر النور',
+    floatName: 'طقم الحرف S الفاخر',
     floatMeta: '4 قطع + علبة هدايا',
-    floatPrice: '8,900 دج',
+    floatPrice: '9,800 دج',
+    imageCaption: 'طقم المربعات الذهبية',
     floatAdd: 'أضيفي للسلة',
     sealTop: 'NEW',
     sealBottom: 'COLLECTION 2026',
     miniTitle: 'الأكثر طلباً هذا الأسبوع',
     miniText: '+214 قطعة وصلت إلى زبوناتنا',
-    imageAlt: 'عارضة ترتدي طقم دوائر النور الذهبي من THE LUXORA'
+    imageAlt: 'طقم المربعات الذهبية من THE LUXORA معروض على حامل مخملي أسود'
   },
   trust: [
-    { title: 'توصيل لكل الولايات', text: 'إلى 58 ولاية، للمنزل أو مكتب التوصيل.' },
+    { title: 'توصيل لكل الولايات', text: 'إلى 69 ولاية، للمنزل أو مكتب التوصيل.' },
     { title: 'الدفع عند الاستلام', text: 'ادفعي نقداً بعد معاينة طلبك عند الاستلام.' },
     { title: 'جودة مضمونة', text: 'ستانلس ستيل 316L بطلاء ذهبي مقاوم للماء.' },
     { title: 'استبدال خلال 48 ساعة', text: 'أي عيب في الصنع أو خطأ في الطلب نصلحه بسرعة.' }
@@ -84,9 +85,9 @@ export const ar = {
   },
   offer: {
     eyebrow: 'عرض هذا الأسبوع',
-    title: 'طقمك الملكي… وتوصيل مجاني',
-    text: 'اختاري قطعتين أو أكثر وتجاوزي 12,000 دج، ونوصّل طلبك مجاناً إلى أي ولاية. مع كل طلب: علبة هدايا LUXORA وبطاقة إهداء.',
-    point1: 'توصيل مجاني فوق 12,000 دج',
+    title: 'طقمك الملكي… في علبة هدايا فاخرة',
+    text: 'اختاري قطعك المفضلة من المجموعة ونحضّرها لك في علبة هدايا أنيقة مع بطاقة إهداء. التوصيل متوفر إلى 69 ولاية والدفع عند الاستلام.',
+    point1: 'توصيل إلى 69 ولاية',
     point2: 'الدفع عند الاستلام في كل الولايات',
     point3: 'علبة هدايا فاخرة مع كل طلب',
     cta: 'اختاري طقمك الآن',
@@ -96,9 +97,10 @@ export const ar = {
     minutes: 'دقيقة',
     seconds: 'ثانية',
     giftTitle: 'علبة هدايا فاخرة',
-    giftText: 'مع كل طلب فوق 7,000 دج',
-    floatName: 'طقم لؤلؤة العروس',
-    floatPrice: '10,900 دج'
+    giftText: 'مع كل طلب',
+    floatName: 'طقم دوائر النور',
+    floatPrice: '8,900 دج',
+    imageAlt: 'طقم أوفال الكريستال الذهبي من THE LUXORA معروض على حامل مخملي أسود'
   },
   story: {
     eyebrow: 'قصة LUXORA',
@@ -113,11 +115,11 @@ export const ar = {
     stats: [
       { value: '+2,500', label: 'زبونة سعيدة' },
       { value: '4.9/5', label: 'متوسط التقييم' },
-      { value: '58', label: 'ولاية نوصل إليها' }
+      { value: '69', label: 'ولاية نوصل إليها' }
     ],
     cta: 'تسوّقي المجموعة',
     badge: 'Elegance à chaque détail',
-    imageAlt: 'أسورة الأسد الذهبي من THE LUXORA على المعصم'
+    imageAlt: 'طقم سهم الأناقة الذهبي من THE LUXORA معروض على حامل مخملي أسود'
   },
   lookbook: {
     eyebrow: 'LUXORA على أرض الواقع',
@@ -165,11 +167,11 @@ export const ar = {
       },
       {
         q: 'هل الدفع عند الاستلام متوفر؟',
-        a: 'نعم، الدفع عند الاستلام متوفر في جميع الولايات الـ58. تدفعين نقداً لعامل التوصيل عند استلام الطلب ومعاينته. كما نوفّر إمكانية التحويل البريدي أو البنكي عند الطلب.'
+        a: 'نعم، الدفع عند الاستلام متوفر في جميع الولايات الـ69. تدفعين نقداً لعامل التوصيل عند استلام الطلب ومعاينته. كما نوفّر إمكانية التحويل البريدي أو البنكي عند الطلب.'
       },
       {
-        q: 'كم يستغرق التوصيل وما هي تكلفته؟',
-        a: 'التوصيل إلى الشمال والوسط عادة 24–48 ساعة، وإلى باقي الولايات من 48 ساعة إلى 5 أيام. تبدأ التكلفة من 250 دج لمكتب التوصيل و400 دج للمنزل، والتوصيل مجاني للطلبات فوق 12,000 دج.'
+        q: 'كم يستغرق التوصيل؟',
+        a: 'التوصيل إلى الشمال والوسط عادة 24–48 ساعة، وإلى باقي الولايات من 48 ساعة إلى 5 أيام. تُحدد تكلفة التوصيل عند تأكيد الطلب حسب الولاية وطريقة الاستلام.'
       },
       {
         q: 'هل الإكسسوارات مقاومة للماء؟',
@@ -189,7 +191,7 @@ export const ar = {
     ctaFallback: 'أضيفي سؤالك في خانة الملاحظات عند إتمام الطلب وسنجيبك عند التأكيد.'
   },
   footer: {
-    tagline: 'إكسسوارات ذهبية بتفاصيل تُشبهك. نصمّم، نغلّف، ونوصل الفخامة إلى باب دارك في 58 ولاية.',
+    tagline: 'إكسسوارات ذهبية بتفاصيل تُشبهك. نصمّم، نغلّف، ونوصل الفخامة إلى باب دارك في 69 ولاية.',
     shopTitle: 'المجموعات',
     helpTitle: 'روابط مفيدة',
     contactTitle: 'تواصلي معنا',
@@ -209,8 +211,9 @@ export const ar = {
     madeIn: 'صُمم بشغف في الجزائر',
     trustTitle: 'تسوّقي بثقة',
     payCod: 'الدفع عند الاستلام',
-    payWilayas: 'توصيل 58 ولاية',
-    payQuality: 'ضمان الجودة'
+    payWilayas: 'توصيل 69 ولاية',
+    payQuality: 'ضمان الجودة',
+    admin: 'لوحة التحكم'
   },
   common: {
     close: 'إغلاق',
@@ -243,16 +246,15 @@ export const ar = {
     continue: 'متابعة التسوق',
     subtotal: 'المجموع الفرعي',
     shipping: 'التوصيل',
-    shippingNote: 'يُحسب حسب الولاية عند إتمام الطلب',
-    free: 'مجاني',
-    freeRemaining: 'أضيفي {amount} أخرى للتوصيل المجاني',
-    freeReached: 'مبروك! التوصيل مجاني لطلبك',
+    shippingNote: 'تُحدد تكلفة التوصيل عند تأكيد الطلب',
     checkout: 'إتمام الطلب',
     remove: 'حذف',
     size: 'المقاس',
     quantity: 'الكمية',
-    secure: 'الدفع عند الاستلام متوفر في كل الولايات',
-    progressLabel: 'تقدمك نحو التوصيل المجاني'
+    increase: 'زيادة الكمية',
+    decrease: 'إنقاص الكمية',
+    maxStock: 'وصلت للكمية القصوى المتوفرة',
+    secure: 'الدفع عند الاستلام متوفر في كل الولايات'
   },
   shop: {
     eyebrow: 'المتجر',
@@ -295,13 +297,13 @@ export const ar = {
     care: 'العناية بالقطعة',
     careText: 'نظّفي القطعة بقطعة قماش ناعمة وجففيها بعد ملامسة العطور أو ماء البحر. تجنّبي المواد الكيميائية القاسية للحفاظ على اللمعان.',
     delivery: 'التوصيل',
-    deliveryText: 'توصيل إلى 58 ولاية: 24–48 ساعة للشمال والوسط، 48–72 ساعة للهضاب، و3–5 أيام للجنوب. مجاني للطلبات فوق 12,000 دج.',
+    deliveryText: 'توصيل إلى 69 ولاية: 24–48 ساعة للشمال والوسط، 48–72 ساعة للهضاب، و3–5 أيام للجنوب. تُحدد تكلفة التوصيل عند تأكيد الطلب.',
     returns: 'الاستبدال',
     returnsText: 'استبدال مجاني خلال 48 ساعة في حال وجود عيب في الصنع أو خطأ في الطلب.',
     related: 'قد يعجبك أيضاً',
     reviewsWord: 'تقييم',
     sold: 'تم بيعها',
-    freeDelivery: 'توصيل مجاني +12,000 دج',
+    deliveryAll: 'توصيل إلى 69 ولاية',
     cod: 'الدفع عند الاستلام',
     guarantee: 'ضمان 6 أشهر',
     shipsFast: 'يُرسل خلال 24 ساعة',
@@ -311,7 +313,12 @@ export const ar = {
     wishlistRemove: 'إزالة من المفضلة',
     trustTitle: 'لماذا تثق بنا؟',
     colorLabel: 'اللون',
-    colorValue: 'ذهبي'
+    colorValue: 'ذهبي',
+    sizeNotChosen: 'لم يُختر بعد',
+    quantityTotal: 'إجمالي الاختيار',
+    stockLimited: 'تمت إضافة الكمية المتوفرة فقط (الحد الأقصى للمخزون)',
+    maxStockInCart: 'الكمية القصوى المتوفرة من هذه القطعة موجودة في سلتك',
+    viewCart: 'عرض السلة'
   },
   checkout: {
     eyebrow: 'إتمام الطلب',
@@ -336,7 +343,7 @@ export const ar = {
     homeDesc: 'يوصلك عامل التوصيل إلى عنوانك',
     desk: 'مكتب التوصيل',
     deskDesc: 'استلمي طلبك من أقرب مكتب توصيل',
-    pickWilaya: 'اختاري الولاية لمعرفة السعر',
+    pickWilaya: 'اختاري الولاية لمعرفة مدة التوصيل',
     paymentTitle: 'طريقة الدفع',
     cod: 'الدفع عند الاستلام',
     codDesc: 'ادفعي نقداً عند استلام الطلب',
@@ -346,10 +353,10 @@ export const ar = {
     summaryTitle: 'ملخص الطلب',
     subtotal: 'المجموع الفرعي',
     shipping: 'التوصيل',
-    shippingTbd: 'يُحسب حسب الولاية',
+    shippingTbd: 'يُحدد لاحقاً',
+    shippingNote: 'تُحدد تكلفة التوصيل عند تأكيد الطلب مع المتجر.',
+    qtyEditHint: 'يمكنك تعديل الكميات أو حذف قطعة من الملخص قبل التأكيد.',
     total: 'الإجمالي',
-    freeHint: 'أضيفي {amount} أخرى للاستفادة من التوصيل المجاني',
-    freeReached: 'مبروك! التوصيل مجاني لطلبك',
     placeOrder: 'تأكيد الطلب',
     placing: 'جاري تأكيد الطلب…',
     terms: 'أوافق على شروط البيع وسياسة الاستبدال',
@@ -428,6 +435,215 @@ export const ar = {
     title: 'الصفحة غير موجودة',
     text: 'يبدو أن الرابط الذي تبحثين عنه غير متوفر. لا تقلقي، مجموعتنا كاملة بانتظارك.',
     cta: 'العودة إلى الرئيسية'
+  },
+  admin: {
+    eyebrow: 'لوحة التحكم',
+    title: 'إدارة متجر LUXORA',
+    text: 'نظّمي المنتجات والأسعار والمخزون، وتابعي الطلبات وعدّلي نصوص الواجهة من مكان واحد.',
+    backToStore: 'العودة إلى المتجر',
+    sourceLabel: 'مصدر البيانات',
+    source: {
+      builtin: 'النسخة الأساسية',
+      published: 'ملف catalog.json المنشور',
+      local: 'تعديلات هذا المتصفح'
+    },
+    updated: 'آخر تحديث',
+    tabs: {
+      products: 'المنتجات',
+      orders: 'الطلبات',
+      content: 'المحتوى',
+      data: 'التصدير والنشر'
+    },
+    stats: {
+      products: 'منتج',
+      orders: 'طلب',
+      lowStock: 'مخزون منخفض',
+      outOfStock: 'نفد المخزون'
+    },
+    common: {
+      save: 'حفظ',
+      cancel: 'إلغاء',
+      delete: 'حذف',
+      edit: 'تعديل',
+      close: 'إغلاق',
+      search: 'بحث',
+      all: 'الكل',
+      copy: 'نسخ',
+      download: 'تنزيل',
+      optional: 'اختياري',
+      confirm: 'تأكيد',
+      clearFilters: 'إعادة تعيين الفلاتر'
+    },
+    products: {
+      title: 'المنتجات والأسعار',
+      text: 'أضيفي منتجات جديدة، عدّلي الأسعار والمخزون والصور والتفاصيل، أو احذفي ما لم يعجبك.',
+      add: 'منتج جديد',
+      editTitle: 'تعديل المنتج',
+      newTitle: 'إضافة منتج جديد',
+      searchPh: 'ابحثي بالاسم أو المعرّف…',
+      empty: 'لا توجد منتجات مطابقة',
+      emptyHint: 'جرّبي كلمة بحث أخرى أو أعيدي تعيين الفلتر.',
+      id: 'المعرّف (ID)',
+      idHint: 'أحرف إنجليزية صغيرة وأرقام وشرطات؛ يُستخدم في رابط المنتج.',
+      nameAr: 'الاسم بالعربية',
+      nameFr: 'الاسم بالفرنسية',
+      category: 'المجموعة',
+      price: 'السعر (دج)',
+      compareAt: 'السعر قبل التخفيض (اختياري)',
+      compareHint: 'اتركيه فارغاً إن لم يكن هناك تخفيض.',
+      stock: 'الكمية في المخزون',
+      badge: 'الشارة',
+      badgeNone: 'بدون شارة',
+      badgeBest: 'الأكثر مبيعاً',
+      badgeNew: 'جديد',
+      badgeLuxe: 'إصدار فاخر',
+      featured: 'إظهار ضمن «قطع تعشقها الزبونات»',
+      featuredHint: 'تظهر القطع المميزة في الصفحة الرئيسية.',
+      sizes: 'المقاسات (اختياري)',
+      sizesHint: 'افصلي بين المقاسات بفاصلة، مثال: 52, 54, 56, 58. اتركيه فارغاً لقطعة بمقاس واحد.',
+      rating: 'التقييم (من 5)',
+      reviews: 'عدد التقييمات',
+      sold: 'عدد المبيعات',
+      popularity: 'درجة الشعبية',
+      newest: 'ترتيب الأحدث',
+      image: 'الصورة الأساسية',
+      imageHint: 'الصورة الرئيسية التي تظهر في البطاقة وصفحة المنتج.',
+      gallery: 'صور المعرض الإضافية',
+      galleryHint: 'أضيفي حتى 5 صور إضافية لصفحة المنتج.',
+      addGallery: 'إضافة صورة للمعرض',
+      pickerTitle: 'اختيار صورة',
+      libraryTab: 'مكتبة المتجر',
+      urlTab: 'رابط صورة',
+      uploadTab: 'رفع صورة',
+      urlPh: 'https://...',
+      urlAdd: 'استعمال الرابط',
+      urlInvalid: 'أدخلي رابط صورة صحيحاً أو ارفعي صورة من جهازك.',
+      uploadBtn: 'اختيار ملف من الجهاز',
+      uploadHint: 'JPG أو PNG أو WebP — تُضغط الصورة تلقائياً قبل الحفظ.',
+      uploadInvalid: 'تعذّر قراءة الصورة. جرّبي ملفاً آخر.',
+      uploadTooLarge: 'حجم الصورة كبير جداً (8 ميغابايت كحد أقصى).',
+      primaryTag: 'أساسية',
+      remove: 'إزالة',
+      setPrimary: 'تعيين كأساسية',
+      shortAr: 'وصف قصير بالعربية',
+      shortFr: 'وصف قصير بالفرنسية',
+      descAr: 'الوصف الكامل بالعربية',
+      descFr: 'الوصف الكامل بالفرنسية',
+      detailsAr: 'تفاصيل المنتج بالعربية',
+      detailsFr: 'تفاصيل المنتج بالفرنسية',
+      detailsHint: 'تفصيل واحد في كل سطر.',
+      saveNew: 'إضافة المنتج',
+      saveEdit: 'حفظ التعديلات',
+      savedNew: 'تمت إضافة المنتج إلى المتجر',
+      savedEdit: 'تم حفظ تعديلات المنتج',
+      deleted: 'تم حذف المنتج',
+      deleteConfirm: 'حذف «{name}» من المتجر؟',
+      duplicated: 'تم إنشاء نسخة من المنتج',
+      duplicate: 'إنشاء نسخة',
+      uploaded: 'تم تجهيز الصورة',
+      view: 'عرض المنتج',
+      sections: {
+        identity: 'المعلومات الأساسية',
+        pricing: 'السعر والمخزون',
+        media: 'الصور',
+        stats: 'التقييم والإحصائيات',
+        texts: 'الأوصاف والتفاصيل'
+      },
+      lastOne: 'لا يمكن حذف آخر منتج في المتجر',
+      countLabel: 'منتج معروض',
+      featuredTag: 'مميز',
+      errors: {
+        nameAr: 'يرجى إدخال اسم المنتج بالعربية',
+        nameFr: 'يرجى إدخال اسم المنتج بالفرنسية',
+        id: 'يرجى إدخال معرّف المنتج',
+        idFormat: 'المعرّف يقبل الأحرف الإنجليزية الصغيرة والأرقام والشرطات فقط',
+        idTaken: 'هذا المعرّف مستخدم لمنتج آخر',
+        price: 'أدخلي سعراً صحيحاً أكبر من صفر',
+        compare: 'سعر ما قبل التخفيض يجب أن يكون أكبر من السعر الحالي',
+        stock: 'أدخلي كمية صحيحة (0 أو أكثر)',
+        image: 'يرجى اختيار صورة أساسية',
+        general: 'تحققي من الحقول المطلوبة ثم أعيدي المحاولة'
+      }
+    },
+    orders: {
+      title: 'الطلبات المحفوظة',
+      text: 'راجعي الطلبات المسجلة على هذا الجهاز وحدّثي حالتها بعد التأكيد أو الإرسال.',
+      empty: 'لا توجد طلبات بعد',
+      emptyText: 'عند تأكيد أول طلب من المتجر سيظهر هنا لتتمكني من متابعته.',
+      filterLabel: 'تصفية حسب الحالة',
+      all: 'كل الطلبات',
+      noMatch: 'لا توجد طلبات في هذه الحالة',
+      status: 'حالة الطلب',
+      statusUpdated: 'تم تحديث حالة الطلب',
+      deleted: 'تم حذف الطلب',
+      deleteConfirm: 'حذف الطلب {number} نهائياً من هذا الجهاز؟',
+      open: 'عرض صفحة الطلب',
+      whatsapp: 'إرسال عبر واتساب',
+      details: 'عرض التفاصيل',
+      hideDetails: 'إخفاء التفاصيل',
+      items: 'القطع المطلوبة',
+      customer: 'بيانات الزبونة',
+      note: 'ملاحظات',
+      delivery: 'التوصيل',
+      payment: 'الدفع',
+      date: 'التاريخ',
+      total: 'الإجمالي',
+      itemsCount: 'قطعة'
+    },
+    content: {
+      title: 'نصوص الواجهة',
+      text: 'عدّلي الشريط المتحرك أعلى الصفحة ونصوص بانر العرض، باللغتين العربية والفرنسية.',
+      announceTitle: 'الشريط المتحرك',
+      announceHint: 'رسالة واحدة في كل سطر (8 رسائل كحد أقصى).',
+      offerTitle: 'بانر العرض',
+      offerHint: 'اتركي الحقل فارغاً لاستخدام النص الأصلي.',
+      ar: 'العربية',
+      fr: 'الفرنسية',
+      fields: {
+        title: 'العنوان',
+        text: 'النص',
+        point1: 'الميزة الأولى',
+        point2: 'الميزة الثانية',
+        point3: 'الميزة الثالثة'
+      },
+      save: 'حفظ المحتوى',
+      saved: 'تم حفظ نصوص الواجهة',
+      reset: 'استعادة النصوص الأصلية',
+      resetConfirm: 'استعادة كل نصوص الشريط والعرض إلى الأصل؟',
+      resetDone: 'تمت استعادة النصوص الأصلية'
+    },
+    data: {
+      title: 'النسخ الاحتياطي والنشر',
+      text: 'احفظي نسخة من الكتالوج، أو انقلي تعديلاتك إلى ملف catalog.json المنشور ليستفيد منها كل الزوار.',
+      exportTitle: 'تصدير الكتالوج',
+      exportText: 'نزّلي ملف catalog.json أو انسخي محتواه للاحتفاظ بنسخة احتياطية أو لمشاركته مع المطوّر.',
+      download: 'تنزيل catalog.json',
+      copy: 'نسخ JSON',
+      copied: 'تم نسخ الكتالوج إلى الحافظة',
+      downloaded: 'تم تنزيل ملف catalog.json',
+      exportFailed: 'تعذّر التصدير. حاولي مرة أخرى.',
+      publishTitle: 'كيف تظهر التعديلات لجميع الزوار؟',
+      publishSteps: [
+        'عدّلي المنتجات والأسعار والمحتوى من هذه اللوحة.',
+        'نزّلي ملف catalog.json المحدّث من الأعلى.',
+        'ضعي الملف داخل المجلد public/catalog.json في المشروع ثم ارفعيه إلى GitHub ليُنشر تلقائياً.'
+      ],
+      publishNote: 'التعديلات التي تتم من هذه اللوحة محفوظة في متصفحك فقط، ولا تظهر للزوار الآخرين حتى تنشر ملف catalog.json.',
+      importTitle: 'استيراد ملف catalog.json',
+      importHint: 'اختاري ملف catalog.json أو الصقي محتواه لاستعادة نسخة سابقة.',
+      importFile: 'اختيار ملف',
+      importPaste: 'أو الصقي محتوى JSON هنا…',
+      importAction: 'استيراد من النص',
+      imported: 'تم استيراد الكتالوج وتفعيله على هذا المتصفح',
+      importInvalid: 'الملف غير صالح: تأكدي من أنه ملف catalog.json سليم يحتوي على منتجات.',
+      resetTitle: 'استعادة النسخة المنشورة',
+      resetText: 'احذفي كل التعديلات المحلية المحفوظة في هذا المتصفح وارجعي إلى النسخة المنشورة من الموقع.',
+      reset: 'حذف التعديلات المحلية',
+      resetConfirm: 'سيتم حذف كل التعديلات المحلية لهذا المتصفح واستعادة النسخة المنشورة. هل تريدين المتابعة؟',
+      resetDone: 'تمت استعادة النسخة المنشورة',
+      sourceInfoTitle: 'معلومات النسخة الحالية',
+      localNote: 'الحفظ يتم تلقائياً في هذا المتصفح (localStorage) عند كل تعديل.'
+    }
   }
 }
 
@@ -450,11 +666,11 @@ export const fr: Copy = {
     orders: 'Commandes'
   },
   announce: [
-    'Livraison dans les 58 wilayas',
+    'Livraison dans les 69 wilayas',
     'Paiement à la livraison',
-    'Livraison offerte dès 12 000 DA',
+    'Écrin cadeau luxe avec chaque commande',
     'Qualité garantie 6 mois',
-    'Écrin cadeau offert avec chaque commande'
+    'Accessoires dorés résistants à l’eau'
   ],
   hero: {
     eyebrow: 'Collection 2026 — Édition limitée',
@@ -466,22 +682,23 @@ export const fr: Copy = {
     proofTitle: '4.9/5',
     proofText: '+520 clientes conquises par leur choix',
     stats: [
-      { value: '58 wilayas', label: 'Livraison à votre porte' },
+      { value: '69 wilayas', label: 'Livraison à votre porte' },
       { value: '24–48 h', label: 'Préparation et expédition rapides' },
       { value: '6 mois', label: 'Garantie défauts de fabrication' }
     ],
-    floatName: 'Set Cercles d’Or',
+    floatName: 'Set S Prestige',
     floatMeta: '4 pièces + écrin cadeau',
-    floatPrice: '8 900 DA',
+    floatPrice: '9 800 DA',
+    imageCaption: 'Set Carrés Dorés',
     floatAdd: 'Ajouter au panier',
     sealTop: 'NEW',
     sealBottom: 'COLLECTION 2026',
     miniTitle: 'Le plus commandé cette semaine',
     miniText: '+214 pièces livrées à nos clientes',
-    imageAlt: 'Mannequin portant la parure dorée Cercles d’Or de THE LUXORA'
+    imageAlt: 'Set Carrés Dorés de THE LUXORA présenté sur un présentoir en velours noir'
   },
   trust: [
-    { title: 'Livraison partout', text: 'Dans les 58 wilayas, à domicile ou en bureau de livraison.' },
+    { title: 'Livraison partout', text: 'Dans les 69 wilayas, à domicile ou en bureau de livraison.' },
     { title: 'Paiement à la livraison', text: 'Payez en espèces après avoir vérifié votre colis.' },
     { title: 'Qualité garantie', text: 'Acier inoxydable 316L, placage doré résistant à l’eau.' },
     { title: 'Échange sous 48 h', text: 'Un défaut de fabrication ou une erreur ? On arrange ça vite.' }
@@ -517,9 +734,9 @@ export const fr: Copy = {
   },
   offer: {
     eyebrow: 'Offre de la semaine',
-    title: 'Votre parure royale… et la livraison offerte',
-    text: 'Choisissez deux pièces ou plus et dépassez 12 000 DA : on vous livre gratuitement dans n’importe quelle wilaya. Avec chaque commande : un écrin LUXORA et une carte message.',
-    point1: 'Livraison offerte dès 12 000 DA',
+    title: 'Votre parure royale… dans un écrin cadeau',
+    text: 'Choisissez vos pièces préférées : nous les préparons dans un élégant écrin avec une carte message. Livraison dans les 69 wilayas et paiement à la livraison.',
+    point1: 'Livraison dans les 69 wilayas',
     point2: 'Paiement à la livraison dans toutes les wilayas',
     point3: 'Écrin cadeau luxe avec chaque commande',
     cta: 'Choisir ma parure',
@@ -529,9 +746,10 @@ export const fr: Copy = {
     minutes: 'min',
     seconds: 'sec',
     giftTitle: 'Écrin cadeau luxe',
-    giftText: 'avec toute commande dès 7 000 DA',
-    floatName: 'Set Perle de Mariée',
-    floatPrice: '10 900 DA'
+    giftText: 'avec chaque commande',
+    floatName: 'Set Cercles d’Or',
+    floatPrice: '8 900 DA',
+    imageAlt: 'Set Oval Cristal doré de THE LUXORA présenté sur un présentoir en velours noir'
   },
   story: {
     eyebrow: 'L’histoire LUXORA',
@@ -546,11 +764,11 @@ export const fr: Copy = {
     stats: [
       { value: '+2 500', label: 'clientes satisfaites' },
       { value: '4.9/5', label: 'note moyenne' },
-      { value: '58', label: 'wilayas desservies' }
+      { value: '69', label: 'wilayas desservies' }
     ],
     cta: 'Découvrir la collection',
     badge: 'Elegance à chaque détail',
-    imageAlt: 'Bracelet Lion d’Or THE LUXORA porté au poignet'
+    imageAlt: 'Set Flèches d’Élégance THE LUXORA présenté sur un présentoir en velours noir'
   },
   lookbook: {
     eyebrow: 'LUXORA dans la vraie vie',
@@ -598,11 +816,11 @@ export const fr: Copy = {
       },
       {
         q: 'Le paiement à la livraison est-il disponible ?',
-        a: 'Oui, dans les 58 wilayas. Vous payez en espèces au livreur après avoir vérifié votre colis. Le virement postal ou bancaire est également possible sur demande.'
+        a: 'Oui, dans les 69 wilayas. Vous payez en espèces au livreur après avoir vérifié votre colis. Le virement postal ou bancaire est également possible sur demande.'
       },
       {
-        q: 'Quels sont les délais et frais de livraison ?',
-        a: 'Comptez 24–48 h pour le Nord et le Centre, 48–72 h pour les Hauts Plateaux et 3–5 jours pour le Sud. Les frais démarrent à 250 DA en bureau et 400 DA à domicile. Livraison offerte dès 12 000 DA.'
+        q: 'Quels sont les délais de livraison ?',
+        a: 'Comptez 24–48 h pour le Nord et le Centre, 48–72 h pour les Hauts Plateaux et 3–5 jours pour le Sud. Les frais de livraison sont confirmés avec la boutique à la confirmation de la commande, selon la wilaya et le mode de réception.'
       },
       {
         q: 'Vos accessoires résistent-ils à l’eau ?',
@@ -622,7 +840,7 @@ export const fr: Copy = {
     ctaFallback: 'Ajoutez votre question dans les notes lors de la commande : nous y répondrons à la confirmation.'
   },
   footer: {
-    tagline: 'Des accessoires dorés aux détails qui vous ressemblent. Nous imaginons, emballons et livrons le luxe à votre porte dans les 58 wilayas.',
+    tagline: 'Des accessoires dorés aux détails qui vous ressemblent. Nous imaginons, emballons et livrons le luxe à votre porte dans les 69 wilayas.',
     shopTitle: 'Collections',
     helpTitle: 'Liens utiles',
     contactTitle: 'Nous contacter',
@@ -642,8 +860,9 @@ export const fr: Copy = {
     madeIn: 'Conçu avec passion en Algérie',
     trustTitle: 'Commandez en confiance',
     payCod: 'Paiement à la livraison',
-    payWilayas: 'Livraison 58 wilayas',
-    payQuality: 'Qualité garantie'
+    payWilayas: 'Livraison 69 wilayas',
+    payQuality: 'Qualité garantie',
+    admin: 'Administration'
   },
   common: {
     close: 'Fermer',
@@ -676,16 +895,15 @@ export const fr: Copy = {
     continue: 'Continuer mes achats',
     subtotal: 'Sous-total',
     shipping: 'Livraison',
-    shippingNote: 'Calculée selon votre wilaya à la commande',
-    free: 'Offerte',
-    freeRemaining: 'Ajoutez encore {amount} pour la livraison offerte',
-    freeReached: 'Bravo ! La livraison est offerte',
+    shippingNote: 'Les frais de livraison sont confirmés à la commande',
     checkout: 'Passer la commande',
     remove: 'Supprimer',
     size: 'Taille',
     quantity: 'Quantité',
-    secure: 'Paiement à la livraison disponible partout',
-    progressLabel: 'Progression vers la livraison offerte'
+    increase: 'Augmenter la quantité',
+    decrease: 'Diminuer la quantité',
+    maxStock: 'Quantité maximale disponible atteinte',
+    secure: 'Paiement à la livraison disponible partout'
   },
   shop: {
     eyebrow: 'Boutique',
@@ -728,13 +946,13 @@ export const fr: Copy = {
     care: 'Entretien',
     careText: 'Nettoyez la pièce avec un chiffon doux et séchez-la après contact avec parfum ou eau de mer. Évitez les produits chimiques agressifs pour préserver l’éclat.',
     delivery: 'Livraison',
-    deliveryText: 'Livraison dans les 58 wilayas : 24–48 h au Nord et Centre, 48–72 h aux Hauts Plateaux, 3–5 jours au Sud. Offerte dès 12 000 DA.',
+    deliveryText: 'Livraison dans les 69 wilayas : 24–48 h au Nord et Centre, 48–72 h aux Hauts Plateaux, 3–5 jours au Sud. Les frais de livraison sont confirmés à la confirmation de la commande.',
     returns: 'Échange',
     returnsText: 'Échange gratuit sous 48 h en cas de défaut de fabrication ou d’erreur de commande.',
     related: 'Vous aimerez aussi',
     reviewsWord: 'avis',
     sold: 'vendues',
-    freeDelivery: 'Livraison offerte dès 12 000 DA',
+    deliveryAll: 'Livraison dans les 69 wilayas',
     cod: 'Paiement à la livraison',
     guarantee: 'Garantie 6 mois',
     shipsFast: 'Expédié sous 24 h',
@@ -744,7 +962,12 @@ export const fr: Copy = {
     wishlistRemove: 'Retirer des favoris',
     trustTitle: 'Pourquoi nous faire confiance ?',
     colorLabel: 'Couleur',
-    colorValue: 'Doré'
+    colorValue: 'Doré',
+    sizeNotChosen: 'Non choisie',
+    quantityTotal: 'Total de la sélection',
+    stockLimited: 'Seule la quantité disponible a été ajoutée (stock maximum)',
+    maxStockInCart: 'La quantité maximale disponible de cette pièce est déjà dans votre panier',
+    viewCart: 'Voir le panier'
   },
   checkout: {
     eyebrow: 'Finaliser la commande',
@@ -769,7 +992,7 @@ export const fr: Copy = {
     homeDesc: 'Le livreur vous remet le colis à votre adresse',
     desk: 'Bureau de livraison',
     deskDesc: 'Récupérez votre commande au point de livraison le plus proche',
-    pickWilaya: 'Choisissez votre wilaya pour voir le tarif',
+    pickWilaya: 'Choisissez votre wilaya pour voir le délai de livraison',
     paymentTitle: 'Mode de paiement',
     cod: 'Paiement à la livraison',
     codDesc: 'Payez en espèces à la réception de votre commande',
@@ -779,10 +1002,10 @@ export const fr: Copy = {
     summaryTitle: 'Récapitulatif',
     subtotal: 'Sous-total',
     shipping: 'Livraison',
-    shippingTbd: 'Selon la wilaya',
+    shippingTbd: 'À confirmer',
+    shippingNote: 'Les frais de livraison sont confirmés avec la boutique à la confirmation de la commande.',
+    qtyEditHint: 'Vous pouvez modifier les quantités ou retirer une pièce du récapitulatif avant de confirmer.',
     total: 'Total',
-    freeHint: 'Ajoutez encore {amount} pour profiter de la livraison offerte',
-    freeReached: 'Bravo ! La livraison est offerte',
     placeOrder: 'Confirmer la commande',
     placing: 'Confirmation en cours…',
     terms: 'J’accepte les conditions de vente et la politique d’échange',
@@ -861,6 +1084,215 @@ export const fr: Copy = {
     title: 'Page introuvable',
     text: 'Le lien que vous cherchez n’est pas disponible. Pas d’inquiétude, toute notre collection vous attend.',
     cta: 'Retour à l’accueil'
+  },
+  admin: {
+    eyebrow: 'Administration',
+    title: 'Gestion de la boutique LUXORA',
+    text: 'Organisez les produits, les prix et le stock, suivez les commandes et modifiez les textes de la vitrine depuis un seul endroit.',
+    backToStore: 'Retour à la boutique',
+    sourceLabel: 'Source des données',
+    source: {
+      builtin: 'Version intégrée',
+      published: 'Fichier catalog.json publié',
+      local: 'Modifications de ce navigateur'
+    },
+    updated: 'Dernière mise à jour',
+    tabs: {
+      products: 'Produits',
+      orders: 'Commandes',
+      content: 'Contenus',
+      data: 'Export & publication'
+    },
+    stats: {
+      products: 'produits',
+      orders: 'commandes',
+      lowStock: 'stock faible',
+      outOfStock: 'en rupture'
+    },
+    common: {
+      save: 'Enregistrer',
+      cancel: 'Annuler',
+      delete: 'Supprimer',
+      edit: 'Modifier',
+      close: 'Fermer',
+      search: 'Rechercher',
+      all: 'Tout',
+      copy: 'Copier',
+      download: 'Télécharger',
+      optional: 'facultatif',
+      confirm: 'Confirmer',
+      clearFilters: 'Réinitialiser les filtres'
+    },
+    products: {
+      title: 'Produits & prix',
+      text: 'Ajoutez de nouvelles pièces, modifiez les prix, le stock, les images et les descriptions, ou supprimez celles que vous ne souhaitez plus.',
+      add: 'Nouveau produit',
+      editTitle: 'Modifier le produit',
+      newTitle: 'Ajouter un produit',
+      searchPh: 'Rechercher par nom ou identifiant…',
+      empty: 'Aucun produit correspondant',
+      emptyHint: 'Essayez un autre mot-clé ou réinitialisez le filtre.',
+      id: 'Identifiant (ID)',
+      idHint: 'Lettres minuscules, chiffres et tirets ; utilisé dans le lien du produit.',
+      nameAr: 'Nom en arabe',
+      nameFr: 'Nom en français',
+      category: 'Collection',
+      price: 'Prix (DA)',
+      compareAt: 'Prix avant réduction (facultatif)',
+      compareHint: 'Laissez vide s’il n’y a pas de réduction.',
+      stock: 'Quantité en stock',
+      badge: 'Badge',
+      badgeNone: 'Sans badge',
+      badgeBest: 'Meilleure vente',
+      badgeNew: 'Nouveauté',
+      badgeLuxe: 'Édition luxe',
+      featured: 'Afficher dans « Les pièces adorées de nos clientes »',
+      featuredHint: 'Les pièces mises en avant apparaissent sur la page d’accueil.',
+      sizes: 'Tailles (facultatif)',
+      sizesHint: 'Séparez les tailles par une virgule, ex. : 52, 54, 56, 58. Laissez vide pour une pièce à taille unique.',
+      rating: 'Note (sur 5)',
+      reviews: 'Nombre d’avis',
+      sold: 'Quantité vendue',
+      popularity: 'Score de popularité',
+      newest: 'Rang de nouveauté',
+      image: 'Image principale',
+      imageHint: 'Image affichée en premier sur la carte et la fiche produit.',
+      gallery: 'Images supplémentaires de la galerie',
+      galleryHint: 'Ajoutez jusqu’à 5 images supplémentaires à la fiche produit.',
+      addGallery: 'Ajouter une image à la galerie',
+      pickerTitle: 'Choisir une image',
+      libraryTab: 'Bibliothèque',
+      urlTab: 'Lien d’image',
+      uploadTab: 'Téléverser',
+      urlPh: 'https://...',
+      urlAdd: 'Utiliser ce lien',
+      urlInvalid: 'Saisissez un lien d’image valide ou téléversez une image depuis votre appareil.',
+      uploadBtn: 'Choisir un fichier',
+      uploadHint: 'JPG, PNG ou WebP — l’image est compressée automatiquement avant l’enregistrement.',
+      uploadInvalid: 'Impossible de lire l’image. Essayez un autre fichier.',
+      uploadTooLarge: 'L’image est trop lourde (8 Mo maximum).',
+      primaryTag: 'Principale',
+      remove: 'Retirer',
+      setPrimary: 'Définir comme principale',
+      shortAr: 'Description courte en arabe',
+      shortFr: 'Description courte en français',
+      descAr: 'Description complète en arabe',
+      descFr: 'Description complète en français',
+      detailsAr: 'Détails du produit en arabe',
+      detailsFr: 'Détails du produit en français',
+      detailsHint: 'Un détail par ligne.',
+      saveNew: 'Ajouter le produit',
+      saveEdit: 'Enregistrer les modifications',
+      savedNew: 'Produit ajouté à la boutique',
+      savedEdit: 'Modifications du produit enregistrées',
+      deleted: 'Produit supprimé',
+      deleteConfirm: 'Supprimer « {name} » de la boutique ?',
+      duplicated: 'Une copie du produit a été créée',
+      duplicate: 'Dupliquer',
+      uploaded: 'Image prête à être enregistrée',
+      view: 'Voir le produit',
+      sections: {
+        identity: 'Informations principales',
+        pricing: 'Prix & stock',
+        media: 'Images',
+        stats: 'Note & statistiques',
+        texts: 'Descriptions & détails'
+      },
+      lastOne: 'Impossible de supprimer le dernier produit de la boutique',
+      countLabel: 'produit(s) affiché(s)',
+      featuredTag: 'Mis en avant',
+      errors: {
+        nameAr: 'Veuillez saisir le nom du produit en arabe',
+        nameFr: 'Veuillez saisir le nom du produit en français',
+        id: 'Veuillez saisir l’identifiant du produit',
+        idFormat: 'L’identifiant accepte uniquement les lettres minuscules, chiffres et tirets',
+        idTaken: 'Cet identifiant est déjà utilisé par un autre produit',
+        price: 'Saisissez un prix valide supérieur à zéro',
+        compare: 'Le prix avant réduction doit être supérieur au prix actuel',
+        stock: 'Saisissez une quantité valide (0 ou plus)',
+        image: 'Veuillez choisir une image principale',
+        general: 'Vérifiez les champs obligatoires puis réessayez'
+      }
+    },
+    orders: {
+      title: 'Commandes enregistrées',
+      text: 'Consultez les commandes enregistrées sur cet appareil et mettez à jour leur statut après confirmation ou expédition.',
+      empty: 'Aucune commande pour le moment',
+      emptyText: 'Dès la première commande confirmée depuis la boutique, elle apparaîtra ici pour le suivi.',
+      filterLabel: 'Filtrer par statut',
+      all: 'Toutes les commandes',
+      noMatch: 'Aucune commande avec ce statut',
+      status: 'Statut de la commande',
+      statusUpdated: 'Statut de la commande mis à jour',
+      deleted: 'Commande supprimée',
+      deleteConfirm: 'Supprimer définitivement la commande {number} de cet appareil ?',
+      open: 'Ouvrir la page de la commande',
+      whatsapp: 'Envoyer sur WhatsApp',
+      details: 'Voir les détails',
+      hideDetails: 'Masquer les détails',
+      items: 'Articles commandés',
+      customer: 'Informations client',
+      note: 'Remarques',
+      delivery: 'Livraison',
+      payment: 'Paiement',
+      date: 'Date',
+      total: 'Total',
+      itemsCount: 'article(s)'
+    },
+    content: {
+      title: 'Textes de la vitrine',
+      text: 'Modifiez le bandeau défilant en haut de page et les textes de l’offre, en arabe et en français.',
+      announceTitle: 'Bandeau défilant',
+      announceHint: 'Un message par ligne (8 messages maximum).',
+      offerTitle: 'Bannière de l’offre',
+      offerHint: 'Laissez un champ vide pour utiliser le texte d’origine.',
+      ar: 'Arabe',
+      fr: 'Français',
+      fields: {
+        title: 'Titre',
+        text: 'Texte',
+        point1: 'Premier avantage',
+        point2: 'Deuxième avantage',
+        point3: 'Troisième avantage'
+      },
+      save: 'Enregistrer le contenu',
+      saved: 'Textes de la vitrine enregistrés',
+      reset: 'Restaurer les textes d’origine',
+      resetConfirm: 'Restaurer tous les textes du bandeau et de l’offre ?',
+      resetDone: 'Textes d’origine restaurés'
+    },
+    data: {
+      title: 'Sauvegarde & publication',
+      text: 'Conservez une copie du catalogue ou transférez vos modifications dans le fichier catalog.json publié pour que tous les visiteurs en profitent.',
+      exportTitle: 'Exporter le catalogue',
+      exportText: 'Téléchargez le fichier catalog.json ou copiez son contenu pour garder une sauvegarde ou le transmettre au développeur.',
+      download: 'Télécharger catalog.json',
+      copy: 'Copier le JSON',
+      copied: 'Catalogue copié dans le presse-papiers',
+      downloaded: 'Fichier catalog.json téléchargé',
+      exportFailed: 'Export impossible. Réessayez.',
+      publishTitle: 'Comment afficher les modifications à tous les visiteurs ?',
+      publishSteps: [
+        'Modifiez les produits, les prix et le contenu depuis ce panneau.',
+        'Téléchargez le fichier catalog.json mis à jour ci-dessus.',
+        'Placez le fichier dans public/catalog.json du projet puis envoyez-le sur GitHub pour un déploiement automatique.'
+      ],
+      publishNote: 'Les modifications faites depuis ce panneau sont enregistrées uniquement dans votre navigateur et n’apparaissent pas aux autres visiteurs tant que catalog.json n’est pas publié.',
+      importTitle: 'Importer un fichier catalog.json',
+      importHint: 'Choisissez un fichier catalog.json ou collez son contenu pour restaurer une version précédente.',
+      importFile: 'Choisir un fichier',
+      importPaste: 'Ou collez le contenu JSON ici…',
+      importAction: 'Importer depuis le texte',
+      imported: 'Catalogue importé et activé sur ce navigateur',
+      importInvalid: 'Fichier invalide : vérifiez qu’il s’agit bien d’un catalog.json contenant des produits.',
+      resetTitle: 'Restaurer la version publiée',
+      resetText: 'Supprimez toutes les modifications locales enregistrées dans ce navigateur et revenez à la version publiée du site.',
+      reset: 'Supprimer les modifications locales',
+      resetConfirm: 'Toutes les modifications locales de ce navigateur seront supprimées et la version publiée sera restaurée. Continuer ?',
+      resetDone: 'Version publiée restaurée',
+      sourceInfoTitle: 'Informations sur la version actuelle',
+      localNote: 'L’enregistrement se fait automatiquement dans ce navigateur (localStorage) à chaque modification.'
+    }
   }
 }
 

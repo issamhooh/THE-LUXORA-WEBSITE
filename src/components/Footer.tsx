@@ -2,12 +2,11 @@ import { Camera, Clock, Mail, MessageCircle, ShieldCheck, Truck, Wallet } from '
 import { Link, useLocation } from 'react-router-dom'
 import { STORE_CONFIG, whatsappUrl } from '../config'
 import { useStore } from '../context/StoreContext'
-import { CATEGORIES } from '../data/products'
 import { useSectionScroll } from '../lib/useSectionScroll'
 import { Logo, StarOrnament } from './Logo'
 
 export function Footer() {
-  const { lang, t } = useStore()
+  const { lang, t, categories } = useStore()
   const location = useLocation()
   const scrollToSection = useSectionScroll()
   const waLink = whatsappUrl(lang === 'ar' ? 'مرحباً THE LUXORA، أريد الاستفسار عن منتجاتكم ✨' : 'Bonjour THE LUXORA, je souhaite des informations sur vos bijoux ✨')
@@ -48,7 +47,7 @@ export function Footer() {
             <h3 className="text-sm font-bold text-luxora-cream">{t.footer.shopTitle}</h3>
             <span className="mt-3 block h-px w-8 bg-luxora-gold/60" />
             <ul className="mt-4 space-y-2.5">
-              {CATEGORIES.map((cat) => (
+              {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
                     to={`/shop?category=${cat.id}`}
@@ -159,9 +158,18 @@ export function Footer() {
           <p>
             © 2026 THE LUXORA — {t.footer.rights}
           </p>
-          <p className="inline-flex items-center gap-2">
-            <StarOrnament className="h-3.5 w-3.5" />
-            {t.footer.madeIn}
+          <p className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <span className="inline-flex items-center gap-2">
+              <StarOrnament className="h-3.5 w-3.5" />
+              {t.footer.madeIn}
+            </span>
+            <Link
+              to="/admin"
+              data-testid="footer-admin-link"
+              className="inline-flex items-center gap-1.5 rounded-full border border-luxora-gold/20 px-2.5 py-1 text-[11px] font-semibold text-luxora-goldLight/80 transition hover:border-luxora-gold/50 hover:text-luxora-goldLight"
+            >
+              {t.footer.admin}
+            </Link>
           </p>
         </div>
       </div>

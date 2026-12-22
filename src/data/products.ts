@@ -3,6 +3,7 @@ import modelSquare from '../assets/images/model-square.webp'
 import modelTriangle from '../assets/images/model-triangle.webp'
 import modelKnot from '../assets/images/model-knot.webp'
 import modelOval from '../assets/images/model-oval.webp'
+import modelSPrestige from '../assets/images/model-s-prestige.webp'
 import modelSolitaire from '../assets/images/model-solitaire.webp'
 import modelCoin from '../assets/images/model-coin.webp'
 import setRoses from '../assets/images/set-roses.webp'
@@ -622,38 +623,84 @@ export const PRODUCTS: Product[] = [
       { ar: 'تفاصيل كلاسيكية خالدة', fr: 'Détails classiques intemporels' },
       { ar: 'إمكانية إضافة بطاقة إهداء مجانية', fr: 'Carte message offerte sur demande' }
     ]
+  },
+  {
+    id: 'set-s-prestige',
+    name: { ar: 'طقم الحرف S الفاخر', fr: 'Set S Prestige' },
+    category: 'sets',
+    price: 9800,
+    compareAt: 12800,
+    badge: 'luxe',
+    rating: 4.9,
+    reviews: 31,
+    sold: 42,
+    stock: 5,
+    popularity: 85,
+    newest: 20,
+    image: modelSPrestige,
+    gallery: [modelSPrestige, setsMarble, setRedbox],
+    featured: true,
+    short: {
+      ar: 'حرف S مرصّع بالكريستال الشفاف في طقم من 4 قطع: عقد، أسورة، خاتم وأقراط.',
+      fr: 'Un S serti de cristaux clairs dans une parure 4 pièces : collier, bracelet, bague et boucles.'
+    },
+    description: {
+      ar: 'طقم يجمع بين فخامة الحرف S المرصّع بالكريستال الشفاف وسلاسل ذهبية متداخلة بلمعة هادئة. العقد والأسورة والخاتم والأقراط تنسّق معاً لإطلالة مميزة في المناسبات، ويمكن ارتداء كل قطعة منفردة في اليوم العادي.',
+      fr: 'Une parure qui marie l’éclat des cristaux clairs sur un S précieux à des chaînes dorées aux maillons tressés. Collier, bracelet, bague et boucles se portent ensemble pour les grandes occasions, ou séparément au quotidien.'
+    },
+    details: [
+      { ar: 'حرف S مرصّع بالكريستال الشفاف', fr: 'S serti de cristaux clairs' },
+      { ar: 'طلاء ذهبي 18 قيراط فوق الستانلس ستيل 316L', fr: 'Placage or 18 carats sur acier inoxydable 316L' },
+      { ar: 'يصل داخل علبة هدايا LUXORA أنيقة', fr: 'Livré dans un écrin cadeau LUXORA' }
+    ]
   }
 ]
 
-export const CATEGORIES: Category[] = CATEGORY_BASE.map((cat) => ({
-  ...cat,
-  count: PRODUCTS.filter((p) => p.category === cat.id).length
-}))
+export function buildCategories(products: Product[]): Category[] {
+  return CATEGORY_BASE.map((cat) => ({
+    ...cat,
+    count: products.filter((p) => p.category === cat.id).length
+  }))
+}
+
+export const CATEGORIES: Category[] = buildCategories(PRODUCTS)
+
+export function getProductFrom(products: Product[], id: string | undefined): Product | undefined {
+  if (!id) return undefined
+  return products.find((p) => p.id === id)
+}
+
+export function getCategoryFrom(categories: Category[], id: CategoryId): Category {
+  return categories.find((c) => c.id === id) ?? categories[0]
+}
 
 export function getProduct(id: string | undefined): Product | undefined {
-  if (!id) return undefined
-  return PRODUCTS.find((p) => p.id === id)
+  return getProductFrom(PRODUCTS, id)
 }
 
 export function getCategory(id: CategoryId): Category {
-  return CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[0]
+  return getCategoryFrom(CATEGORIES, id)
 }
 
 export function isCategoryId(value: string | null | undefined): value is CategoryId {
   return !!value && CATEGORY_ORDER.includes(value as CategoryId)
 }
 
-export function discountPercentOf(product: Product): number {
+export function discountPercentOf(product: Pick<Product, 'price' | 'compareAt'>): number {
   if (!product.compareAt || product.compareAt <= product.price) return 0
   return Math.round(((product.compareAt - product.price) / product.compareAt) * 100)
 }
 
-export function relatedProducts(product: Product, limit = 4): Product[] {
-  const same = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category).sort(
-    (a, b) => b.popularity - a.popularity
-  )
-  const others = PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category).sort(
-    (a, b) => b.popularity - a.popularity
-  )
+export function relatedProductsFrom(products: Product[], product: Product, limit = 4): Product[] {
+  const same = products
+    .filter((p) => p.id !== product.id && p.category === product.category)
+    .sort((a, b) => b.popularity - a.popularity)
+  const others = products
+    .filter((p) => p.id !== product.id && p.category !== product.category)
+    .sort((a, b) => b.popularity - a.popularity)
   return [...same, ...others].slice(0, limit)
+}
+
+export function relatedProducts(product: Product, limit = 4): Product[] {
+  return relatedProductsFrom(PRODUCTS, product, limit)
 }

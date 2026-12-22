@@ -9,6 +9,7 @@ import { MobileNav } from './components/MobileNav'
 import { SearchOverlay } from './components/SearchOverlay'
 import { ToastHost } from './components/ToastHost'
 import { useStore } from './context/StoreContext'
+import { AdminPage } from './pages/AdminPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -17,7 +18,12 @@ import { OrdersPage } from './pages/OrdersPage'
 import { ProductPage } from './pages/ProductPage'
 import { ShopPage } from './pages/ShopPage'
 
-const DEFAULT_TITLE = 'THE LUXORA — مجوهرات وإكسسوارات ذهبية | توصيل 58 ولاية'
+const DEFAULT_TITLE_AR = 'THE LUXORA — مجوهرات وإكسسوارات ذهبية | توصيل 69 ولاية'
+const DEFAULT_TITLE_FR = 'THE LUXORA — Bijoux & accessoires dorés | Livraison 69 wilayas'
+
+function isAdminPath(pathname: string): boolean {
+  return pathname === '/admin' || pathname.startsWith('/admin/')
+}
 
 function ScrollToTop() {
   const { pathname, search } = useLocation()
@@ -37,23 +43,39 @@ function PageChrome() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    if (pathname === '/') {
-      document.title =
-        lang === 'ar'
-          ? DEFAULT_TITLE
-          : 'THE LUXORA — Bijoux & accessoires dorés | Livraison 58 wilayas'
+    if (isAdminPath(pathname)) {
+      document.title = `${t.admin.title} | THE LUXORA`
+    } else if (pathname === '/') {
+      document.title = lang === 'ar' ? DEFAULT_TITLE_AR : DEFAULT_TITLE_FR
     } else if (pathname === '/checkout') {
       document.title = `${t.checkout.eyebrow} | THE LUXORA`
     } else if (pathname === '/orders') {
       document.title = `${t.orders.title} | THE LUXORA`
     }
-  }, [lang, pathname, t.checkout.eyebrow, t.orders.title])
+  }, [lang, pathname, t.admin.title, t.checkout.eyebrow, t.orders.title])
 
   return null
 }
 
 export default function App() {
   const { t } = useStore()
+  const location = useLocation()
+
+  if (isAdminPath(location.pathname)) {
+    return (
+      <div className="min-h-screen bg-luxora-black text-luxora-cream">
+        <ScrollToTop />
+        <PageChrome />
+        <Routes>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/*" element={<AdminPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+        <ToastHost />
+      </div>
+    )
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-luxora-black text-luxora-cream">
       <a

@@ -5,7 +5,7 @@ import { Heart, RotateCcw, Search, ShieldCheck, Truck, X } from 'lucide-react'
 import { ProductCard } from '../components/ProductCard'
 import { Reveal } from '../components/Reveal'
 import { useStore } from '../context/StoreContext'
-import { CATEGORIES, CATEGORY_ORDER, PRODUCTS, isCategoryId, type CategoryId, type Product } from '../data/products'
+import { CATEGORY_ORDER, isCategoryId, type CategoryId, type Product } from '../data/products'
 
 type SortKey = 'popular' | 'newest' | 'priceAsc' | 'priceDesc'
 
@@ -36,7 +36,7 @@ function sortProducts(list: Product[], sort: SortKey): Product[] {
 }
 
 export function ShopPage() {
-  const { lang, t, wishlist } = useStore()
+  const { lang, t, wishlist, products, categories } = useStore()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const categoryParam = searchParams.get('category')
@@ -65,13 +65,13 @@ export function ShopPage() {
 
   const filtered = useMemo(() => {
     const q = normalize(query)
-    let list = PRODUCTS
+    let list = products
     if (wishlistMode) list = list.filter((p) => wishlist.includes(p.id))
     if (activeCategory !== 'all') list = list.filter((p) => p.category === activeCategory)
     if (q) {
       const tokens = q.split(' ').filter(Boolean)
       list = list.filter((p) => {
-        const cat = CATEGORIES.find((c) => c.id === p.category)
+        const cat = categories.find((c) => c.id === p.category)
         const haystack = normalize(
           [p.name.ar, p.name.fr, p.short.ar, p.short.fr, cat?.name.ar ?? '', cat?.name.fr ?? ''].join(' ')
         )
@@ -79,7 +79,7 @@ export function ShopPage() {
       })
     }
     return sortProducts(list, sort)
-  }, [activeCategory, query, sort, wishlist, wishlistMode])
+  }, [activeCategory, categories, products, query, sort, wishlist, wishlistMode])
 
   const hasActiveFilters = activeCategory !== 'all' || sort !== 'popular' || query.trim() !== '' || wishlistMode
   const emptyWishlist = wishlistMode && wishlist.length === 0

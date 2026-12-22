@@ -9,6 +9,29 @@ test.describe('Storefront — home, shop, product & search', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('فخامة تشبهك')
     await expect(page).toHaveTitle(/THE LUXORA/)
 
+    // The supplied black-velvet jewelry-stand photos drive the hero and lookbook.
+    const heroImage = page.locator('section').first().locator('img[alt*="حامل مخملي"]').first()
+    await expect(heroImage).toBeVisible()
+    await expect(heroImage).toHaveAttribute('src', /model-square/)
+    const lookbook = page.locator('#lookbook')
+    await expect(lookbook.locator('img')).toHaveCount(6)
+    for (const key of [
+      'model-square',
+      'model-oval',
+      'model-triangle',
+      'model-knot',
+      'model-circle',
+      'model-s-prestige'
+    ]) {
+      await expect(lookbook.locator(`img[src*="${key}"]`)).toHaveCount(1)
+    }
+    await expect(page.locator('img[src*="model-s-prestige"]').first()).toBeVisible()
+
+    // Delivery reaches all 69 wilayas and no delivery fee amount is advertised.
+    await expect(page.locator('body')).toContainText('69 ولاية')
+    await expect(page.locator('body')).not.toContainText('توصيل مجاني')
+    await expect(page.locator('body')).not.toContainText('12,000')
+
     // The full landing narrative is rendered: categories, featured pieces, offer, story, lookbook, reviews, FAQ.
     for (const id of ['categories', 'featured', 'story', 'reviews', 'faq']) {
       await expect(page.locator(`#${id}`)).toBeVisible()
@@ -18,7 +41,7 @@ test.describe('Storefront — home, shop, product & search', () => {
     // Featured tabs switch the product grid in place.
     const featured = page.locator('#featured')
     await featured.getByRole('button', { name: 'أطقم كاملة', exact: true }).click()
-    await expect(featured.locator('[data-testid="product-card"]')).toHaveCount(6)
+    await expect(featured.locator('[data-testid="product-card"]')).toHaveCount(7)
     await featured.getByRole('button', { name: 'الكل', exact: true }).click()
     await expect(featured.locator('[data-testid="product-card"]')).toHaveCount(8)
 
@@ -57,12 +80,12 @@ test.describe('Storefront — home, shop, product & search', () => {
   test('shop filters by category, searches, sorts and handles empty states', async ({ page }) => {
     await page.goto('/#/shop')
     const cards = page.locator('[data-testid="product-card"]')
-    await expect(cards).toHaveCount(18)
+    await expect(cards).toHaveCount(19)
     await expect(page).toHaveTitle(/المتجر|LUXORA/)
 
     // Category filter updates URL + grid.
     await page.getByTestId('cat-sets').click()
-    await expect(cards).toHaveCount(6)
+    await expect(cards).toHaveCount(7)
     await expect(page).toHaveURL(/category=sets/)
     await expect(page.getByTestId('cat-sets')).toHaveAttribute('aria-pressed', 'true')
 
@@ -73,7 +96,7 @@ test.describe('Storefront — home, shop, product & search', () => {
     await page.getByTestId('shop-sort').selectOption('priceDesc')
     await expect(cards.first().getByTestId('price')).toContainText('10,900')
     await page.getByTestId('shop-sort').selectOption('newest')
-    await expect(cards).toHaveCount(6)
+    await expect(cards).toHaveCount(7)
 
     // Search across all categories (Arabic normalization included).
     await page.getByTestId('cat-all').click()
@@ -82,7 +105,7 @@ test.describe('Storefront — home, shop, product & search', () => {
     await expect(page).toHaveURL(/q=/)
     const matchCount = await cards.count()
     expect(matchCount).toBeGreaterThan(0)
-    expect(matchCount).toBeLessThan(18)
+    expect(matchCount).toBeLessThan(19)
     await expect(cards.first()).toBeVisible()
 
     // No-results state + reset.
@@ -91,7 +114,7 @@ test.describe('Storefront — home, shop, product & search', () => {
     await expect(page.getByRole('heading', { name: 'لا توجد نتائج مطابقة' })).toBeVisible()
     await expectNoHorizontalOverflow(page)
     await page.getByRole('button', { name: 'إعادة تعيين الفلاتر' }).last().click()
-    await expect(cards).toHaveCount(18)
+    await expect(cards).toHaveCount(19)
     await expect(page.getByTestId('shop-search')).toHaveValue('')
 
     // Deep links restore filters directly.
@@ -139,18 +162,26 @@ test.describe('Storefront — home, shop, product & search', () => {
     await expect(drawer).toContainText('المقاس: 18 cm')
     await expect(drawer).toContainText('7,800 دج')
     await expect(page.getByTestId('cart-open')).toHaveAttribute('data-cart-count', '2')
-    await expect(drawer.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '65')
+    // No delivery-fee amounts or free-shipping progress are shown anywhere in the cart.
+    await expect(drawer.getByRole('progressbar')).toHaveCount(0)
+    await expect(drawer).not.toContainText('مجاني')
+    await expect(drawer).not.toContainText('4,200')
 
-    // Free-shipping progress: 7,800 → +3,900 (11,700, 300 remaining) → +3,900 (15,600, free).
-    await expect(drawer).toContainText('4,200 دج')
-    await drawer.getByRole('button', { name: 'plus', exact: true }).click()
+    // Quantity controls: 7,800 → 11,700 → 15,600, capped at the 9 available pieces.
+    await drawer.getByRole('button', { name: 'زيادة الكمية' }).click()
     await expect(drawer).toContainText('11,700 دج')
-    await expect(drawer).toContainText('300 دج')
-    await expect(drawer.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '98')
-    await drawer.getByRole('button', { name: 'plus', exact: true }).click()
+    await drawer.getByRole('button', { name: 'زيادة الكمية' }).click()
     await expect(drawer).toContainText('15,600 دج')
-    await expect(drawer).toContainText('مبروك! التوصيل مجاني لطلبك')
-    await expect(drawer.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100')
+    for (let i = 0; i < 5; i += 1) {
+      await drawer.getByRole('button', { name: 'زيادة الكمية' }).click()
+    }
+    await expect(drawer.getByTestId('cart-qty-bracelet-noeud-dore')).toHaveText('9')
+    await expect(drawer.getByRole('button', { name: 'زيادة الكمية' })).toBeDisabled()
+    await expect(drawer).toContainText('وصلت للكمية القصوى المتوفرة')
+    await expect(drawer).toContainText('35,100 دج')
+    await drawer.getByRole('button', { name: 'إنقاص الكمية' }).click()
+    await expect(drawer.getByTestId('cart-qty-bracelet-noeud-dore')).toHaveText('8')
+    await expect(drawer).toContainText('31,200 دج')
 
     // Remove the line → empty state + zero badge; Escape closes the drawer.
     await drawer.getByRole('button', { name: 'حذف' }).click()

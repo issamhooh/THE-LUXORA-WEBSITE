@@ -301,13 +301,13 @@ export function OrderPage() {
                   <span className="num font-semibold text-luxora-cream">{formatPrice(order.subtotal, lang)}</span>
                 </div>
                 <div className="flex items-center justify-between text-luxora-muted">
-                  <span>{t.checkout.shipping}</span>
-                  {order.shipping === 0 ? (
-                    <span className="font-bold text-luxora-success">{t.cart.free}</span>
-                  ) : (
-                    <span className="num font-semibold text-luxora-cream">{formatPrice(order.shipping, lang)}</span>
-                  )}
+                  <span>
+                    {t.checkout.shipping}
+                    <span className="ms-1.5 text-[11px] text-luxora-muted/70">({deliveryMethodLabel(order.deliveryMethod, lang)})</span>
+                  </span>
+                  <span className="text-xs font-semibold text-luxora-goldLight" data-testid="order-shipping">{t.checkout.shippingTbd}</span>
                 </div>
+                <p className="text-[11px] leading-5 text-luxora-muted/70">{t.checkout.shippingNote}</p>
                 <div className="flex items-baseline justify-between border-t border-luxora-gold/20 pt-3">
                   <span className="text-base font-bold text-luxora-cream">{t.checkout.total}</span>
                   <span className="num text-2xl font-extrabold text-luxora-goldLight" data-testid="order-total">{formatPrice(order.total, lang)}</span>
